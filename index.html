@@ -805,6 +805,82 @@
       .consult-actions { grid-template-columns: 1fr 1fr; }
     }
 
+    /* 상담 신청 폼 (이메일 접수) */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0 12px;
+    }
+
+    @media (min-width: 560px) {
+      .form-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .form-row .req { color: #dc2626; font-weight: 800; margin-left: 2px; }
+
+    .form-row input::placeholder,
+    .form-row textarea::placeholder { color: #9ca3af; }
+
+    .form-row input:focus,
+    .form-row select:focus,
+    .form-row textarea:focus {
+      outline: none;
+      border-color: var(--sky);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16);
+    }
+
+    .form-row input[aria-invalid="true"],
+    .form-row textarea[aria-invalid="true"] { border-color: #dc2626; }
+
+    .btn-submit {
+      width: 100%;
+      margin-top: 4px;
+      padding: 15px 22px;
+      font-size: 16px;
+      box-shadow: 0 8px 18px rgba(14, 165, 233, 0.24);
+    }
+
+    .btn-submit:disabled { opacity: 0.65; cursor: progress; }
+
+    .btn-line {
+      background: #f1f5f9;
+      color: var(--navy);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      padding: 11px 16px;
+    }
+
+    .form-hint {
+      margin: 8px 0 0;
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .form-status {
+      display: none;
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.6;
+    }
+
+    .form-status.ok {
+      display: block;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+
+    .form-status.err {
+      display: block;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+
     /* Footer */
     footer {
       background: var(--navy-deep);
@@ -1213,28 +1289,45 @@
 
         <div class="consult-panel">
           <h3 style="margin:0 0 14px; font-size:20px; color:var(--navy);">빠른 상담 문의</h3>
-          <div class="form-row">
-            <label for="c-type">관심 분야</label>
-            <select id="c-type">
-              <option>노터치 자동세차장 신규 창업</option>
-              <option>주유소 노터치 세차기 추가 설치</option>
-              <option>보유 토지 본사 직영 · 수익 분배 문의</option>
-              <option>아산 본사 전시장 참관 예약</option>
-              <option>기존 세차기 교체 · 업그레이드</option>
-            </select>
-          </div>
-          <div class="form-row">
-            <label for="c-region">예정 지역 / 부지 현황</label>
-            <input id="c-region" type="text" placeholder="예: 경기 용인시 / 약 150평 부지 보유" />
-          </div>
-          <div class="form-row">
-            <label for="c-note">문의 내용</label>
-            <textarea id="c-note" rows="3" placeholder="궁금하신 모델(AT-9000 등)이나 견적 조건을 적어주세요."></textarea>
-          </div>
-          <div class="consult-actions">
-            <a class="btn btn-sky" href="tel:010-7931-5785">전화 바로 걸기</a>
-            <button type="button" class="btn" style="background:var(--navy); color:#fff;" onclick="sendSms()">문자(SMS)로 문의 보내기</button>
-          </div>
+          <form id="consult-form" action="https://formspree.io/f/xdezkbvg" method="POST" novalidate>
+            <div class="form-grid">
+              <div class="form-row">
+                <label for="c-name">성함 <span class="req">*</span></label>
+                <input id="c-name" name="성함" type="text" autocomplete="name" placeholder="예: 홍길동" required />
+              </div>
+              <div class="form-row">
+                <label for="c-phone">연락처 <span class="req">*</span></label>
+                <input id="c-phone" name="연락처" type="tel" inputmode="tel" autocomplete="tel" placeholder="예: 010-1234-5678" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <label for="c-type">관심 분야</label>
+              <select id="c-type" name="관심분야">
+                <option>노터치 자동세차장 신규 창업</option>
+                <option>주유소 노터치 세차기 추가 설치</option>
+                <option>보유 토지 본사 직영 · 수익 분배 문의</option>
+                <option>아산 본사 전시장 참관 예약</option>
+                <option>기존 세차기 교체 · 업그레이드</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="c-region">예정 지역 / 부지 현황</label>
+              <input id="c-region" name="예정지역부지" type="text" placeholder="예: 경기 용인시 / 약 150평 부지 보유" />
+            </div>
+            <div class="form-row">
+              <label for="c-note">문의 내용</label>
+              <textarea id="c-note" name="문의내용" rows="3" placeholder="궁금하신 모델(AT-9000 등)이나 견적 조건을 적어주세요."></textarea>
+            </div>
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;" />
+            <input type="hidden" name="_subject" value="[올댓워시 상담] 홈페이지 상담 신청" />
+            <button type="submit" class="btn btn-sky btn-submit" id="consult-submit">상담 신청하기</button>
+            <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+            <p class="form-hint">· 입력하신 성함·연락처는 상담 응대 목적으로만 사용됩니다.<br>· 온라인 접수가 어려우시면 아래 전화·문자로 바로 연락 주셔도 됩니다.</p>
+            <div class="consult-actions">
+              <a class="btn btn-line" href="tel:010-7931-5785">📞 전화 바로 걸기</a>
+              <button type="button" class="btn btn-line" onclick="sendSms()">💬 문자(SMS)로 문의 보내기</button>
+            </div>
+          </form>
         </div>
       </div>
     </div>
@@ -1282,12 +1375,85 @@
     fabBtn.addEventListener("click", () => fabMenu.classList.toggle("open"));
 
     function sendSms() {
+      const name = document.getElementById("c-name").value.trim();
+      const phone = document.getElementById("c-phone").value.trim();
       const type = document.getElementById("c-type").value;
       const region = document.getElementById("c-region").value.trim();
       const note = document.getElementById("c-note").value.trim();
-      const body = `[올댓워시 상담문의]\n• 분야: ${type}\n• 지역/부지: ${region || "미입력"}\n• 내용: ${note || "상담 요청드립니다."}`;
+      const body = `[올댓워시 상담문의]\n• 성함: ${name || "미입력"}\n• 연락처: ${phone || "미입력"}\n• 분야: ${type}\n• 지역/부지: ${region || "미입력"}\n• 내용: ${note || "상담 요청드립니다."}`;
       window.location.href = `sms:010-7931-5785?body=${encodeURIComponent(body)}`;
     }
+
+    // 상담 신청 → Formspree 이메일 접수 (sjisji0008@gmail.com)
+    const CONSULT_ENDPOINT = "https://formspree.io/f/xdezkbvg";
+    const consultForm = document.getElementById("consult-form");
+    const consultSubmit = document.getElementById("consult-submit");
+    const formStatus = document.getElementById("form-status");
+
+    function showStatus(kind, html) {
+      formStatus.className = "form-status " + kind;
+      formStatus.innerHTML = html;
+    }
+
+    function markInvalid(id, invalid) {
+      document.getElementById(id).setAttribute("aria-invalid", invalid ? "true" : "false");
+    }
+
+    consultForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById("c-name").value.trim();
+      const phone = document.getElementById("c-phone").value.trim();
+      const type = document.getElementById("c-type").value;
+      const region = document.getElementById("c-region").value.trim();
+      const note = document.getElementById("c-note").value.trim();
+
+      if (!name) {
+        markInvalid("c-name", true);
+        showStatus("err", "성함을 입력해 주세요.");
+        document.getElementById("c-name").focus();
+        return;
+      }
+      markInvalid("c-name", false);
+
+      if (phone.replace(/[^0-9]/g, "").length < 9) {
+        markInvalid("c-phone", true);
+        showStatus("err", "연락처(휴대폰 번호)를 정확히 입력해 주세요.");
+        document.getElementById("c-phone").focus();
+        return;
+      }
+      markInvalid("c-phone", false);
+
+      consultSubmit.disabled = true;
+      consultSubmit.textContent = "전송 중…";
+      formStatus.className = "form-status";
+
+      try {
+        const res = await fetch(CONSULT_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            "성함": name,
+            "연락처": phone,
+            "관심분야": type,
+            "예정지역부지": region || "미입력",
+            "문의내용": note || "상담 요청드립니다.",
+            "_subject": `[올댓워시 상담] ${name} 님 · ${type}`
+          })
+        });
+
+        if (!res.ok) throw new Error("submission failed: " + res.status);
+
+        consultForm.reset();
+        consultSubmit.textContent = "접수 완료";
+        showStatus("ok", "상담 신청이 접수되었습니다.<br>서정일 본부장이 곧 연락드리겠습니다.");
+        formStatus.scrollIntoView({ behavior: "smooth", block: "center" });
+      } catch (err) {
+        consultSubmit.disabled = false;
+        consultSubmit.textContent = "상담 신청하기";
+        showStatus("err", "접수가 되지 않았습니다. 잠시 후 다시 시도하시거나<br>010-7931-5785 로 전화·문자 주세요.");
+      }
+    });
   </script>
 </body>
 </html>
