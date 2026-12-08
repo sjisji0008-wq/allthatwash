@@ -451,12 +451,32 @@
       background: #ffffff;
       border: 1px solid var(--line);
       border-radius: var(--radius);
-      padding: 24px 20px;
+      padding: 0;
+      overflow: hidden;
       box-shadow: var(--shadow-sm);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
       transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .machine-photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      background: #eef2f7;
+      border-bottom: 1px solid var(--line);
+      transition: transform 0.4s ease;
+    }
+
+    .machine-card:hover .machine-photo {
+      transform: scale(1.04);
+    }
+
+    .machine-body {
+      flex: 1 1 auto;
+      padding: 22px 20px 0;
     }
 
     .machine-card:hover {
@@ -497,6 +517,7 @@
     }
 
     .machine-specs {
+      margin: auto 20px 22px;
       border-top: 1px solid #f1f5f9;
       padding-top: 12px;
       font-size: 13px;
@@ -906,7 +927,8 @@
 
       <div class="lineup-grid">
         <article class="machine-card">
-          <div>
+          <img class="machine-photo" src="images/at9000-plus.jpg" alt="AT-9000 PLUS(엘다 플러스) 노터치 자동세차기" width="1000" height="750" loading="lazy" decoding="async">
+          <div class="machine-body">
             <span class="machine-gen">4.5세대</span>
             <p class="machine-sub">ELDA PLUS</p>
             <h3 class="machine-name">AT-9000 PLUS</h3>
@@ -920,7 +942,8 @@
         </article>
 
         <article class="machine-card">
-          <div>
+          <img class="machine-photo" src="images/at9000-double.jpg" alt="AT-9000 DOUBLE(엘다 더블) 노터치 자동세차기" width="1000" height="750" loading="lazy" decoding="async">
+          <div class="machine-body">
             <span class="machine-gen">4.5세대 주력</span>
             <p class="machine-sub">ELDA DOUBLE</p>
             <h3 class="machine-name">AT-9000 DOUBLE</h3>
@@ -934,7 +957,8 @@
         </article>
 
         <article class="machine-card">
-          <div>
+          <img class="machine-photo" src="images/at8000-plus.jpg" alt="AT-8000 PLUS(펠로키 370도) 노터치 자동세차기" width="1000" height="750" loading="lazy" decoding="async">
+          <div class="machine-body">
             <span class="machine-gen">5세대 최신</span>
             <p class="machine-sub">FELOKI 370˚</p>
             <h3 class="machine-name">AT-8000 PLUS</h3>
@@ -948,7 +972,8 @@
         </article>
 
         <article class="machine-card">
-          <div>
+          <img class="machine-photo" src="images/at7000-plus.jpg" alt="AT-7000 PLUS(리아 360도) 노터치 자동세차기" width="1000" height="750" loading="lazy" decoding="async">
+          <div class="machine-body">
             <span class="machine-gen">스마트 360˚</span>
             <p class="machine-sub">RIA 360˚</p>
             <h3 class="machine-name">AT-7000 PLUS</h3>
