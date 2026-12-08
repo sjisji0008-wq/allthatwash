@@ -307,17 +307,24 @@
     }
 
     .director-avatar {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      background: var(--cta-grad);
+      width: 80px;
+      height: 46px;
+      border-radius: 13px;
+      background: #ffffff;
+      padding: 5px 6px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 22px;
-      font-weight: 900;
-      color: #fff;
       flex-shrink: 0;
+    }
+
+    .director-avatar img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 100%;
+      object-fit: contain;
     }
 
     .director-name { font-size: 20px; font-weight: 800; margin: 0; }
@@ -1008,7 +1015,7 @@
 
       <aside class="director-card">
         <div class="director-top">
-          <div class="director-avatar">서</div>
+          <div class="director-avatar"><img src="images/logo.png" alt="올댓워시 로고" /></div>
           <div>
             <p class="director-name">서정일 본부장</p>
             <p class="director-title">주식회사 올댓 (올댓워시) · 영업/기술 총괄</p>
