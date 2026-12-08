@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>올댓워시 · 서정일 본부장 공식 영업 홈페이지</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-alt: #f6f8fc;
+      --navy: #0a1931;
+      --navy-deep: #061021;
+      --ink: #111827;
+      --ink-sub: #4b5563;
+      --ink-muted: #6b7280;
+      --line: #e5e7eb;
+      --blue: #1d4ed8;
+      --sky: #0ea5e9;
+      --purple: #6d28d9;
+      --pink: #db2777;
+      --cta-grad: linear-gradient(135deg, #4f46e5 0%, #9333ea 55%, #db2777 100%);
+      --brand-grad: linear-gradient(135deg, #2563eb 0%, #7c3aed 60%, #ec4899 100%);
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.1);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Header (GNB) */
+    .gnb {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      height: 70px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.9);
+      display: flex;
+      align-items: center;
+    }
+
+    .gnb-inner {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 0 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+    }
+
+    .logo-script {
+      font-size: 21px;
+      font-weight: 900;
+      background: var(--brand-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      line-height: 1.1;
+    }
+
+    .logo-sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--line);
+      padding-left: 10px;
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #1f2937;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    @media (min-width: 960px) {
+      .nav-links { display: flex; }
+    }
+
+    .gnb-right {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      gap: 10px;
+    }
+
+    .gnb-cta {
+      height: 100%;
+      padding: 0 22px;
+      background: var(--cta-grad);
+      color: #ffffff;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 640px) {
+      .gnb-cta { padding: 0 28px; font-size: 15.5px; }
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #fff;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+
+    @media (min-width: 960px) {
+      .menu-toggle { display: none; }
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 70px;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+      padding: 16px 20px 22px;
+      z-index: 99;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mobile-drawer.open { display: block; }
+    .mobile-drawer a {
+      display: block;
+      padding: 11px 4px;
+      font-size: 15.5px;
+      font-weight: 600;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    /* Hero */
+    .hero {
+      margin-top: 70px;
+      position: relative;
+      min-height: 540px;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 75% 30%, rgba(14, 165, 233, 0.34), transparent 46%),
+        radial-gradient(circle at 20% 80%, rgba(124, 58, 237, 0.25), transparent 45%),
+        linear-gradient(125deg, #061021 0%, #0d2247 55%, #123663 100%);
+      color: #ffffff;
+      padding: 64px 0 84px;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .hero { min-height: 600px; }
+      .hero-grid { grid-template-columns: 1.25fr 0.9fr; }
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 13px;
+      font-weight: 700;
+      color: #bae6fd;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: 32px;
+      line-height: 1.26;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 768px) {
+      .hero h1 { font-size: 46px; }
+    }
+
+    .hero h1 strong {
+      color: #38bdf8;
+    }
+
+    .hero-sub {
+      margin: 0 0 28px;
+      font-size: 16px;
+      color: #dbeafe;
+      max-width: 560px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 22px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-sky { background: #0ea5e9; color: #ffffff; }
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* Director Card in Hero */
+    .director-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .director-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      margin-bottom: 16px;
+    }
+
+    .director-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--cta-grad);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .director-name { font-size: 20px; font-weight: 800; margin: 0; }
+    .director-title { font-size: 13.5px; color: #bae6fd; margin: 2px 0 0; }
+
+    .director-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+
+    .director-list li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .director-contact {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .director-tel {
+      font-size: 18px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    /* Stats Bar */
+    .stats-wrap {
+      margin-top: -42px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .stats-grid {
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 768px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .stat-item {
+      padding: 24px 18px;
+      text-align: center;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+    }
+
+    .stat-item:nth-child(2n) { border-right: none; }
+    @media (min-width: 768px) {
+      .stat-item { border-bottom: none; }
+      .stat-item:nth-child(2n) { border-right: 1px solid var(--line); }
+      .stat-item:last-child { border-right: none; }
+    }
+
+    .stat-val {
+      font-size: 32px;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .stat-val span { color: var(--sky); }
+    .stat-lbl {
+      margin-top: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Sections */
+    .sec {
+      padding: 76px 0;
+    }
+
+    .sec-alt {
+      background: var(--bg-alt);
+    }
+
+    .sec-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 44px;
+    }
+
+    .sec-kicker {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--sky);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      margin: 0 0 12px;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 768px) {
+      .sec-title { font-size: 34px; }
+    }
+
+    .sec-desc {
+      margin: 0;
+      font-size: 15.5px;
+      color: var(--ink-sub);
+    }
+
+    /* Machine Lineup Cards */
+    .lineup-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .lineup-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1080px) {
+      .lineup-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .machine-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .machine-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #93c5fd;
+    }
+
+    .machine-gen {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      color: #0369a1;
+      margin-bottom: 12px;
+    }
+
+    .machine-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .machine-name {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--navy);
+      margin: 4px 0 12px;
+    }
+
+    .machine-desc {
+      font-size: 14px;
+      color: var(--ink-sub);
+      margin: 0 0 16px;
+    }
+
+    .machine-specs {
+      border-top: 1px solid #f1f5f9;
+      padding-top: 12px;
+      font-size: 13px;
+      color: var(--ink-sub);
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Tech Pillars */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .pillars-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .pillar {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pillar-num {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--sky);
+      margin-bottom: 8px;
+    }
+
+    .pillar h3 {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .pillar p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-sub);
+    }
+
+    /* System 4 Columns */
+    .sys-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .sys-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .sys-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .sys-box {
+      background: var(--navy);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 24px 20px;
+    }
+
+    .sys-box h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      font-weight: 800;
+      color: #38bdf8;
+    }
+
+    .sys-box ul {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14px;
+      color: #e2e8f0;
+      display: grid;
+      gap: 6px;
+    }
+
+    /* Partnership Matching */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 860px) {
+      .match-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    .match-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .match-center {
+      background: linear-gradient(145deg, #0a1931 0%, #173a6e 100%);
+      color: #ffffff;
+      border: none;
+    }
+
+    .match-card h3 {
+      margin: 0 0 10px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .match-card p {
+      margin: 0;
+      font-size: 14.5px;
+      opacity: 0.9;
+    }
+
+    /* Contact / Inquiry Box */
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 860px) {
+      .contact-wrap { grid-template-columns: 1fr 1.15fr; }
+    }
+
+    .info-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14.5px;
+    }
+
+    .info-row:last-child { border-bottom: none; }
+    .info-k { color: var(--ink-muted); font-weight: 700; flex-shrink: 0; }
+    .info-v { font-weight: 700; text-align: right; color: var(--navy); }
+
+    .consult-panel {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .form-row { margin-bottom: 14px; }
+    .form-row label {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-family: inherit;
+    }
+
+    .consult-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 520px) {
+      .consult-actions { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy-deep);
+      color: #9ca3af;
+      padding: 44px 0 calc(44px + env(safe-area-inset-bottom));
+      font-size: 13.5px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .footer-brand {
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    /* Floating Yellow Consult Button (AllThatWash style) */
+    .fab-wrap {
+      position: fixed;
+      right: 18px;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .fab-menu {
+      display: none;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: var(--shadow-md);
+      padding: 10px;
+      min-width: 190px;
+    }
+
+    .fab-menu.open { display: grid; gap: 6px; }
+    .fab-menu a {
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: #f8fafc;
+      color: var(--navy);
+    }
+
+    .fab-btn {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #facc15;
+      color: #111827;
+      border: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      font-size: 12px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.15;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top GNB -->
+  <header class="gnb">
+    <div class="gnb-inner">
+      <a href="#top" class="logo">
+        <span class="logo-script">AllThat Wash</span>
+        <span class="logo-sub">서정일 본부장</span>
+      </a>
+
+      <nav class="nav-links" aria-label="주 메뉴">
+        <a href="#about">회사 소개</a>
+        <a href="#machines">고성능 노터치 세차기</a>
+        <a href="#systems">운영 시스템</a>
+        <a href="#partnership">주유소 · 부지매칭</a>
+        <a href="#contact">전시장 · 문의</a>
+      </nav>
+
+      <div class="gnb-right">
+        <button class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <a href="#contact" class="gnb-cta">올댓워시 창업문의 ▶</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="#about" onclick="closeDrawer()">회사 소개</a>
+    <a href="#machines" onclick="closeDrawer()">고성능 노터치 세차기</a>
+    <a href="#systems" onclick="closeDrawer()">무인 운영 시스템</a>
+    <a href="#partnership" onclick="closeDrawer()">주유소 · 부지매칭</a>
+    <a href="#contact" onclick="closeDrawer()">본사 전시장 · 상담 신청</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-badge">ALLTHAT WASH · 노터치 자동세차기 전문기업</span>
+        <h1>노터치 자동세차장 창업<br /><strong>올댓워시</strong>와 함께 시작하세요.</h1>
+        <p class="hero-sub">
+          고성능 4·5세대 노터치 세차기부터 무인 키오스크·원격 관제·오픈 마케팅까지,
+          부지 조건과 운영 방식에 맞춰 수익이 남는 세차장을 직접 설계해 드립니다.
+        </p>
+        <div class="hero-btns">
+          <a href="tel:010-7931-5785" class="btn btn-sky">서정일 본부장 직통 상담</a>
+          <a href="#machines" class="btn btn-outline">세차기 라인업 보기</a>
+        </div>
+      </div>
+
+      <aside class="director-card">
+        <div class="director-top">
+          <div class="director-avatar">서</div>
+          <div>
+            <p class="director-name">서정일 본부장</p>
+            <p class="director-title">주식회사 올댓 (올댓워시) · 영업/기술 총괄</p>
+          </div>
+        </div>
+        <ul class="director-list">
+          <li><span>✔</span><span><strong>생산공장 직접 소통</strong> — 중국 20년 현장 경력으로 항저우 레이수(LEISU) 본사와 기술·사양·부품 수급을 직접 해결합니다.</span></li>
+          <li><span>✔</span><span><strong>맞춤형 입지·견적 설계</strong> — 일반 무인 창업, 주유소 유휴부지, 토지주 본사 직영까지 최적 모델을 제안합니다.</span></li>
+          <li><span>✔</span><span><strong>본사 전시장 직접 참관</strong> — 충남 아산 전시장에서 실제 세척력과 건조 성능을 확인하신 후 결정하세요.</span></li>
+        </ul>
+        <div class="director-contact">
+          <span>직통 상담 / 참관 예약</span>
+          <a href="tel:010-7931-5785" class="director-tel">010-7931-5785</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <div class="container stats-wrap">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-val">75<span>+</span></div>
+        <div class="stat-lbl">누적 장비 납품</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">28<span>개</span></div>
+        <div class="stat-lbl">전국 운영 지점</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">15,557</div>
+        <div class="stat-lbl">APP 등록 차량</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-val">404,500</div>
+        <div class="stat-lbl">2025년 누적 세차 횟수</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company / Technology -->
+  <section id="about" class="sec">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-kicker">Why AllThat Wash</span>
+        <h2 class="sec-title">자동차와 매장 운영을 모두 아는 기업</h2>
+        <p class="sec-desc">
+          단순히 기계만 판매하지 않습니다. 직영 매장에서 검증한 세척력, 내구성, 무인 운영 시스템과
+          전국 5개 지역본부 A/S 체계를 함께 제공합니다.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar">
+          <div class="pillar-num">01 · 세척력 &amp; 안전</div>
+          <h3>90~100Bar 초고압수 &amp; 실시간 충돌 방지</h3>
+          <p>브러시 접촉 없이 하부·휠·사이드 3Way 고압수와 특수 제정제로 차량 손상 없이 세척합니다. 이탈 방지 레일과 서보 드라이브 주행으로 사고 리스크를 줄였습니다.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">02 · 내구성 &amp; 공간</div>
+          <h3>SUS 304 풀 스테인리스 &amp; 3 IN 1 일체형</h3>
+          <p>습기에 강한 풀 스테인리스 바디와 450℃ 용융아연도금 프레임을 적용했습니다. 메인박스·고압펌프·케미컬 시스템을 통합해 설치 공간을 줄이고 내구성을 높였습니다.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">03 · 특허 건조</div>
+          <h3>분할 건조 시스템 (특허 제10-2980540호)</h3>
+          <p>5.5kW 송풍 모터 6개(상부 4·측면 2)가 구간별로 왕복 분할 작동해 물기를 90% 이상 제거하며, VSD 저전력 모드로 전기료 부담을 낮췄습니다.</p>
+        </div>
+        <div class="pillar">
+          <div class="pillar-num">04 · 하이엔드 부품</div>
+          <h3>글로벌 톱티어 부품 90%+ &amp; 생산물 책임보험</h3>
+          <p>지멘스·슈나이더·NSK·메가다인 등 검증된 부품을 적용하고, 벤처기업·ISO 9001·CE 인증 및 삼성화재 생산물배상책임보험(최대 1억 원)에 가입되어 있습니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Machines -->
+  <section id="machines" class="sec sec-alt">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-kicker">Product Lineup</span>
+        <h2 class="sec-title">고성능 노터치 세차기 라인업</h2>
+        <p class="sec-desc">매장 규모, 차량 동선, 예상 이용량에 맞춰 4가지 최신 모델을 제안해 드립니다.</p>
+      </div>
+
+      <div class="lineup-grid">
+        <article class="machine-card">
+          <div>
+            <span class="machine-gen">4.5세대</span>
+            <p class="machine-sub">ELDA PLUS</p>
+            <h3 class="machine-name">AT-9000 PLUS</h3>
+            <p class="machine-desc">세척력과 운영 효율의 균형을 맞춘 4.5세대 주력 모델로 도심형 무인 세차장에 최적화되어 있습니다.</p>
+          </div>
+          <div class="machine-specs">
+            <div>• 일반 / 고속 세차 모드 전환</div>
+            <div>• LED 디스플레이 &amp; 음성 안내</div>
+            <div>• VSD 저전력 분할 건조</div>
+          </div>
+        </article>
+
+        <article class="machine-card">
+          <div>
+            <span class="machine-gen">4.5세대 주력</span>
+            <p class="machine-sub">ELDA DOUBLE</p>
+            <h3 class="machine-name">AT-9000 DOUBLE</h3>
+            <p class="machine-desc">대형 부지와 높은 회전율을 요구하는 메인 매장을 위한 프리미엄 하이엔드 더블 모델입니다.</p>
+          </div>
+          <div class="machine-specs">
+            <div>• 설치: 16,500 × 4,000 × 3,350 mm</div>
+            <div>• 세차 차량: 최대 5,500 × 2,200 mm</div>
+            <div>• 3 IN 1 일체형 고내구성 설계</div>
+          </div>
+        </article>
+
+        <article class="machine-card">
+          <div>
+            <span class="machine-gen">5세대 최신</span>
+            <p class="machine-sub">FELOKI 370˚</p>
+            <h3 class="machine-name">AT-8000 PLUS</h3>
+            <p class="machine-desc">370° 입체 고압 분사와 지능형 차량 형상 감지를 적용한 5세대 차세대 프리미엄 모델입니다.</p>
+          </div>
+          <div class="machine-specs">
+            <div>• 370° 입체 분사 사각지대 최소화</div>
+            <div>• 서보 주행 &amp; 충돌 방지 시스템</div>
+            <div>• 신규 창업·프리미엄 매장 추천</div>
+          </div>
+        </article>
+
+        <article class="machine-card">
+          <div>
+            <span class="machine-gen">스마트 360˚</span>
+            <p class="machine-sub">RIA 360˚</p>
+            <h3 class="machine-name">AT-7000 PLUS</h3>
+            <p class="machine-desc">공간 활용도가 뛰어나 주유소 여유 공간이나 기존 세차 베이 리모델링에 효율적인 실속형 모델입니다.</p>
+          </div>
+          <div class="machine-specs">
+            <div>• 콤팩트 설치 &amp; 합리적 투자비</div>
+            <div>• 주유소 유휴 부지 특화</div>
+            <div>• 키오스크·QR 할인권 완벽 연동</div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Systems -->
+  <section id="systems" class="sec">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-kicker">All-in-One Solution</span>
+        <h2 class="sec-title">시작부터 운영까지 함께하는 창업 솔루션</h2>
+        <p class="sec-desc">상주 인력 부담 없이 스마트폰과 관제 시스템으로 안정적인 매장 운영이 가능합니다.</p>
+      </div>
+
+      <div class="sys-grid">
+        <div class="sys-box">
+          <h3>고사양 노터치 세차기</h3>
+          <ul>
+            <li>차량 실시간 형상 인식</li>
+            <li>내구성 강화 설계 (3 IN 1)</li>
+            <li>하부·휠·사이드 3Way 고압</li>
+          </ul>
+        </div>
+        <div class="sys-box">
+          <h3>무인 운영 시스템</h3>
+          <ul>
+            <li>직관적 키오스크 결제</li>
+            <li>정기 구독 서비스 지원</li>
+            <li>앱 원격 제어 &amp; 관제 센터</li>
+          </ul>
+        </div>
+        <div class="sys-box">
+          <h3>고객 관리 시스템</h3>
+          <ul>
+            <li>QR 할인권 · 타임세일</li>
+            <li>자동 마케팅 &amp; 이벤트</li>
+            <li>지점별 단골 재방문 유도</li>
+          </ul>
+        </div>
+        <div class="sys-box">
+          <h3>본사 운영 지원</h3>
+          <ul>
+            <li>오픈 광고 세팅 · 맞춤 홍보</li>
+            <li>운영 · 시스템 · A/S 교육</li>
+            <li>전국 5개 지역본부 신속 대응</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partnership & Gas station -->
+  <section id="partnership" class="sec sec-alt">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-kicker">Partnership &amp; Gas Station</span>
+        <h2 class="sec-title">부지 매칭 · 주유소 · 본사 직영까지</h2>
+        <p class="sec-desc">부지가 없는 예비 창업자와 활용 방안을 찾는 토지·건물주를 올댓워시가 연결합니다.</p>
+      </div>
+
+      <div class="match-grid">
+        <div class="match-card">
+          <h3>세차장 창업 희망자</h3>
+          <p>창업 계획은 있지만 적합한 부지를 찾기 어려우신 분께 입지와 상권에 맞는 부지를 검토해 연결해 드립니다.</p>
+        </div>
+        <div class="match-card match-center">
+          <h3>ALLTHAT WASH 매칭 &amp; 직영</h3>
+          <p>직접 운영이 부담스러우신 토지주는 부지만 제공하시고, 올댓워시가 세차기 설치와 운영을 맡는 <strong>고정 임대 / 수익 분배형 본사 직영</strong>도 가능합니다.</p>
+        </div>
+        <div class="match-card">
+          <h3>주유소 · 토지 보유자</h3>
+          <p>주유 고객의 세차 수요를 연결해 체류시간을 늘리고, 유휴 공간에서 인건비 부담 없는 안정적 부가 매출을 만드세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & HQ -->
+  <section id="contact" class="sec">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-kicker">Contact &amp; Showroom</span>
+        <h2 class="sec-title">본사 전시장 참관 및 창업 상담</h2>
+        <p class="sec-desc">직접 세차 품질과 장비를 보시고 결정하세요. 서정일 본부장이 처음부터 끝까지 책임 안내합니다.</p>
+      </div>
+
+      <div class="contact-wrap">
+        <div class="info-card">
+          <h3 style="margin:0 0 14px; font-size:20px; color:var(--navy);">올댓워시 상담 안내</h3>
+          <div class="info-row"><span class="info-k">담당자</span><span class="info-v">서정일 본부장</span></div>
+          <div class="info-row"><span class="info-k">직통 연락처</span><span class="info-v"><a href="tel:010-7931-5785" style="color:var(--blue);">010-7931-5785</a></span></div>
+          <div class="info-row"><span class="info-k">이메일</span><span class="info-v">sjisji0008@gmail.com</span></div>
+          <div class="info-row"><span class="info-k">본사 전시장</span><span class="info-v">충남 아산시 산동로 125-6</span></div>
+          <div class="info-row"><span class="info-k">전시장 운영</span><span class="info-v">평일 07:00~22:00 (주말 예약제)</span></div>
+          <div class="info-row"><span class="info-k">전국 A/S 본부</span><span class="info-v">천안 · 수원 · 광주 · 대구 · 부산</span></div>
+        </div>
+
+        <div class="consult-panel">
+          <h3 style="margin:0 0 14px; font-size:20px; color:var(--navy);">빠른 상담 문의</h3>
+          <div class="form-row">
+            <label for="c-type">관심 분야</label>
+            <select id="c-type">
+              <option>노터치 자동세차장 신규 창업</option>
+              <option>주유소 노터치 세차기 추가 설치</option>
+              <option>보유 토지 본사 직영 · 수익 분배 문의</option>
+              <option>아산 본사 전시장 참관 예약</option>
+              <option>기존 세차기 교체 · 업그레이드</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="c-region">예정 지역 / 부지 현황</label>
+            <input id="c-region" type="text" placeholder="예: 경기 용인시 / 약 150평 부지 보유" />
+          </div>
+          <div class="form-row">
+            <label for="c-note">문의 내용</label>
+            <textarea id="c-note" rows="3" placeholder="궁금하신 모델(AT-9000 등)이나 견적 조건을 적어주세요."></textarea>
+          </div>
+          <div class="consult-actions">
+            <a class="btn btn-sky" href="tel:010-7931-5785">전화 바로 걸기</a>
+            <button type="button" class="btn" style="background:var(--navy); color:#fff;" onclick="sendSms()">문자(SMS)로 문의 보내기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">올댓워시 · 주식회사 올댓</div>
+          <div>대표이사: 김진철 | 사업자등록번호: 312-86-33408</div>
+          <div>본사 전시장: 충청남도 아산시 산동로 125-6 (음봉면 산동리 125-6)</div>
+        </div>
+        <div>
+          <div style="color:#fff; font-weight:700; margin-bottom:4px;">영업 · 기술 · 부지 상담 총괄</div>
+          <div>서정일 본부장 | 010-7931-5785 | sjisji0008@gmail.com</div>
+        </div>
+      </div>
+      <div>© AllThat Wash. Official Sales Page — 서정일 본부장</div>
+    </div>
+  </footer>
+
+  <!-- Floating Yellow Consult FAB -->
+  <div class="fab-wrap">
+    <div class="fab-menu" id="fab-menu">
+      <a href="tel:010-7931-5785">📞 전화 상담 (010-7931-5785)</a>
+      <a href="sms:010-7931-5785">💬 문자 문의 보내기</a>
+      <a href="mailto:sjisji0008@gmail.com">✉️ 이메일 문의</a>
+      <a href="http://allthatwash.com/" target="_blank" rel="noopener">🌐 올댓워시 본사 사이트</a>
+    </div>
+    <button class="fab-btn" id="fab-btn" aria-label="상담 메뉴 열기">
+      <span>상담</span>
+      <span>문의</span>
+    </button>
+  </div>
+
+  <script>
+    const toggle = document.getElementById("menu-toggle");
+    const drawer = document.getElementById("mobile-drawer");
+    toggle.addEventListener("click", () => drawer.classList.toggle("open"));
+    function closeDrawer() { drawer.classList.remove("open"); }
+
+    const fabBtn = document.getElementById("fab-btn");
+    const fabMenu = document.getElementById("fab-menu");
+    fabBtn.addEventListener("click", () => fabMenu.classList.toggle("open"));
+
+    function sendSms() {
+      const type = document.getElementById("c-type").value;
+      const region = document.getElementById("c-region").value.trim();
+      const note = document.getElementById("c-note").value.trim();
+      const body = `[올댓워시 상담문의]\n• 분야: ${type}\n• 지역/부지: ${region || "미입력"}\n• 내용: ${note || "상담 요청드립니다."}`;
+      window.location.href = `sms:010-7931-5785?body=${encodeURIComponent(body)}`;
+    }
+  </script>
+</body>
+</html>
