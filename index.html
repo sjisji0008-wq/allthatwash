@@ -140,6 +140,23 @@
       .gnb-cta { padding: 0 28px; font-size: 15.5px; }
     }
 
+    @media (max-width: 520px) {
+      .gnb-inner { padding-left: 14px; }
+      .logo { gap: 8px; min-width: 0; }
+      .logo-script { font-size: 19px; }
+      .logo-sub { font-size: 10px; padding-left: 8px; white-space: nowrap; }
+      .gnb-right { gap: 6px; }
+      .menu-toggle { width: 38px; height: 38px; margin-right: 0; }
+      .gnb-cta { padding: 0 13px; font-size: 13px; gap: 4px; }
+      .cta-brand { display: none; }
+    }
+
+    @media (max-width: 344px) {
+      .logo-sub { display: none; }
+      .logo-script { font-size: 17px; }
+      .gnb-cta { padding: 0 11px; font-size: 12px; }
+    }
+
     .menu-toggle {
       display: inline-flex;
       align-items: center;
@@ -335,10 +352,20 @@
       font-size: 14px;
     }
 
+    .director-contact > span { white-space: nowrap; }
+
     .director-tel {
       font-size: 18px;
       font-weight: 800;
       color: #38bdf8;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 420px) {
+      .director-card { padding: 20px; }
+      .director-contact { font-size: 13px; gap: 8px; }
+      .director-tel { font-size: 16.5px; }
     }
 
     /* Stats Bar */
@@ -874,7 +901,7 @@
         <button class="menu-toggle" id="menu-toggle" aria-label="메뉴 열기">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
         </button>
-        <a href="#contact" class="gnb-cta">올댓워시 창업문의 ▶</a>
+        <a href="#contact" class="gnb-cta"><span class="cta-brand">올댓워시 </span>창업문의 ▶</a>
       </div>
     </div>
   </header>
@@ -912,7 +939,7 @@
           </div>
         </div>
         <ul class="director-list">
-          <li><span>✔</span><span><strong>생산공장 직접 소통</strong> — 중국 20년 현장 경력으로 항저우 레이수(LEISU) 본사와 기술·사양·부품 수급을 직접 해결합니다.</span></li>
+          <li><span>✔</span><span><strong>검증된 독일 기계 · 정밀 기술력</strong> — 독일 지멘스(SIEMENS) 핵심 제어·부품과 유럽 기준 설계를 적용한 고내구성 자동세차기를 직접 안내하고 관리합니다.</span></li>
           <li><span>✔</span><span><strong>맞춤형 입지·견적 설계</strong> — 일반 무인 창업, 주유소 유휴부지, 토지주 본사 직영까지 최적 모델을 제안합니다.</span></li>
           <li><span>✔</span><span><strong>본사 전시장 직접 참관</strong> — 충남 아산 전시장에서 실제 세척력과 건조 성능을 확인하신 후 결정하세요.</span></li>
         </ul>
