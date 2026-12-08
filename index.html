@@ -110,8 +110,8 @@
       color: var(--blue);
     }
 
-    @media (min-width: 960px) {
-      .nav-links { display: flex; }
+    @media (min-width: 1140px) {
+      .nav-links { display: flex; gap: 26px; }
     }
 
     .gnb-right {
@@ -168,7 +168,7 @@
       margin-right: 4px;
     }
 
-    @media (min-width: 960px) {
+    @media (min-width: 1140px) {
       .menu-toggle { display: none; }
     }
 
@@ -742,6 +742,151 @@
       opacity: 0.9;
     }
 
+    /* Real stores · YouTube demo clips */
+    .cases-sec {
+      background: linear-gradient(180deg, #f6f8fc 0%, #eaf1fb 100%);
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .cases-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .cases-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .case-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .case-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: #93c5fd;
+    }
+
+    .case-thumb {
+      position: relative;
+      display: block;
+      background: #0f2748;
+    }
+
+    .case-thumb img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+
+    .case-pill {
+      position: absolute;
+      left: 12px;
+      top: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(6, 16, 33, 0.82);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .case-play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .case-play span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 54px;
+      height: 54px;
+      padding-left: 3px;
+      border-radius: 50%;
+      background: rgba(6, 16, 33, 0.72);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      color: #ffffff;
+      font-size: 18px;
+      transition: background 0.16s ease;
+    }
+
+    .case-card:hover .case-play span { background: #dc2626; }
+
+    .case-body {
+      flex: 1 1 auto;
+      padding: 18px 20px 0;
+    }
+
+    .case-store {
+      margin: 0 0 6px;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: var(--sky);
+      letter-spacing: 0.01em;
+    }
+
+    .case-title {
+      margin: 0 0 8px;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.42;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .case-fact {
+      margin: 0;
+      font-size: 13.8px;
+      line-height: 1.55;
+      color: var(--ink-sub);
+    }
+
+    .case-foot { padding: 16px 20px 20px; }
+
+    .case-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 11px 16px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 800;
+      transition: background 0.16s ease;
+    }
+
+    .case-card:hover .case-btn { background: #dc2626; }
+
+    .cases-note {
+      margin: 26px 0 0;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
     /* Contact / Inquiry Box */
     .contact-wrap {
       display: grid;
@@ -976,6 +1121,7 @@
         <a href="#about">회사 소개</a>
         <a href="#machines">고성능 노터치 세차기</a>
         <a href="#systems">운영 시스템</a>
+        <a href="#cases">시연 영상</a>
         <a href="#partnership">주유소 · 부지매칭</a>
         <a href="#contact">전시장 · 문의</a>
       </nav>
@@ -993,6 +1139,7 @@
     <a href="#about" onclick="closeDrawer()">회사 소개</a>
     <a href="#machines" onclick="closeDrawer()">고성능 노터치 세차기</a>
     <a href="#systems" onclick="closeDrawer()">무인 운영 시스템</a>
+    <a href="#cases" onclick="closeDrawer()">실제 지점 · 시연 영상</a>
     <a href="#partnership" onclick="closeDrawer()">주유소 · 부지매칭</a>
     <a href="#contact" onclick="closeDrawer()">본사 전시장 · 상담 신청</a>
   </div>
@@ -1233,6 +1380,122 @@
           </div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Real stores · YouTube demo clips -->
+  <section id="cases" class="sec cases-sec">
+    <div class="container">
+      <div class="sec-header">
+        <span class="sec-kicker">Real Stores &amp; YouTube</span>
+        <h2 class="sec-title">실제 설치 지점 · 세차 시연 영상</h2>
+        <p class="sec-desc">
+          전국 올댓워시 설치 지점에서 촬영된 유튜브 영상으로 실제 세척 과정과 매장 모습을 먼저 확인해 보세요.
+        </p>
+      </div>
+
+      <div class="cases-grid">
+        <article class="case-card">
+          <a class="case-thumb" href="https://www.youtube.com/watch?v=QH0DTek69V0" target="_blank" rel="noopener" aria-label="올댓워시 천안백석점 오픈 영상 보기">
+            <img src="images/yt-1.jpg" alt="올댓워시 천안백석점 오픈 소개 영상 썸네일" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="case-pill">본사 직영 · 천안</span>
+            <span class="case-play"><span>▶</span></span>
+          </a>
+          <div class="case-body">
+            <p class="case-store">올댓워시 천안백석점</p>
+            <h3 class="case-title">[OPEN] 특별한 프리미엄 세차를 즐길 수 있는, 올댓워시 천안백석점 오픈!</h3>
+            <p class="case-fact">충남 천안시 서북구 한들1로 213 · 독일식 더블형 노터치 자동세차 1BAY + 프라이빗 셀프 게러지 6BAY(게러지 24시간 운영)</p>
+          </div>
+          <div class="case-foot">
+            <a class="case-btn" href="https://www.youtube.com/watch?v=QH0DTek69V0" target="_blank" rel="noopener">시연 영상 보기 ▶</a>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <a class="case-thumb" href="https://www.youtube.com/shorts/m_eAnNPF4aU" target="_blank" rel="noopener" aria-label="올댓워시 화성 수원대주유소점 영상 보기">
+            <img src="images/yt-2.jpg" alt="올댓워시 화성 수원대주유소점 세차 영상 썸네일" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="case-pill">주유소형 · 화성</span>
+            <span class="case-play"><span>▶</span></span>
+          </a>
+          <div class="case-body">
+            <p class="case-store">올댓워시 화성 수원대주유소점</p>
+            <h3 class="case-title">수원 주유소 자동세차장, 아직 안 만나보셨으면 지금 바로 GO!</h3>
+            <p class="case-fact">경기 화성시 병점구 효행로 568 · 매일 06:00~22:30 · 노터치 자동세차 2BAY</p>
+          </div>
+          <div class="case-foot">
+            <a class="case-btn" href="https://www.youtube.com/shorts/m_eAnNPF4aU" target="_blank" rel="noopener">시연 영상 보기 ▶</a>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <a class="case-thumb" href="https://www.youtube.com/watch?v=CNM6VkXDXDM" target="_blank" rel="noopener" aria-label="올댓워시 화성점 오픈 영상 보기">
+            <img src="images/yt-3.jpg" alt="올댓워시 화성점 오픈 소개 영상 썸네일" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="case-pill">24시간 · 화성</span>
+            <span class="case-play"><span>▶</span></span>
+          </a>
+          <div class="case-body">
+            <p class="case-store">올댓워시 화성점 (양감면)</p>
+            <h3 class="case-title">[OPEN] 화성에 1등 노터치세차 올댓워시가 오픈했습니다!</h3>
+            <p class="case-fact">경기 화성시 양감면 정문송산로 138-1 · 24시간 운영(우천 시 휴무) · 노터치 자동세차 베이와 드라잉존</p>
+          </div>
+          <div class="case-foot">
+            <a class="case-btn" href="https://www.youtube.com/watch?v=CNM6VkXDXDM" target="_blank" rel="noopener">시연 영상 보기 ▶</a>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <a class="case-thumb" href="https://www.youtube.com/watch?v=wEhBj9GwYv4" target="_blank" rel="noopener" aria-label="올댓워시 천안 차암점 오픈 영상 보기">
+            <img src="images/yt-4.jpg" alt="올댓워시 천안 차암점 오픈 소개 영상 썸네일" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="case-pill">마스터 엘다 2BAY</span>
+            <span class="case-play"><span>▶</span></span>
+          </a>
+          <div class="case-body">
+            <p class="case-store">올댓워시 천안 차암점</p>
+            <h3 class="case-title">[OPEN] 노터치 자동세차장 올댓워시 천안 차암점 오픈했습니다!</h3>
+            <p class="case-fact">충남 아산시 음봉면 산동리 230-16 · 08:00~21:00(우천·폭설 시 휴무) · 마스터 엘다 2BAY, 무료 드라잉존</p>
+          </div>
+          <div class="case-foot">
+            <a class="case-btn" href="https://www.youtube.com/watch?v=wEhBj9GwYv4" target="_blank" rel="noopener">시연 영상 보기 ▶</a>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <a class="case-thumb" href="https://www.youtube.com/watch?v=eXEDvMOpROg" target="_blank" rel="noopener" aria-label="올댓워시 광주 수완점 세차 시연 영상 보기">
+            <img src="images/yt-5.jpg" alt="올댓워시 광주 수완점 노터치 세차 시연 영상 썸네일" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="case-pill">유튜버 협업 · 카비니</span>
+            <span class="case-play"><span>▶</span></span>
+          </a>
+          <div class="case-body">
+            <p class="case-store">올댓워시 광주 수완점</p>
+            <h3 class="case-title">테슬라 주니퍼Y가 인하할 줄 몰랐던 차주… (실제 세차 전 과정)</h3>
+            <p class="case-fact">4세대 노터치 세차기 4BAY · 테슬라 주니퍼Y와 아이오닉6를 실제로 세차하며 휠·범퍼·스포일러 아래까지 세척 결과를 확인한 영상</p>
+          </div>
+          <div class="case-foot">
+            <a class="case-btn" href="https://www.youtube.com/watch?v=eXEDvMOpROg" target="_blank" rel="noopener">시연 영상 보기 ▶</a>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <a class="case-thumb" href="https://www.youtube.com/watch?v=-RXob2EGIFw" target="_blank" rel="noopener" aria-label="올댓워시 인천 서구점 세차 시연 영상 보기">
+            <img src="images/yt-6.jpg" alt="올댓워시 인천 서구점 노터치 세차 비교 영상 썸네일" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="case-pill">유튜버 협업 · 연못구름</span>
+            <span class="case-play"><span>▶</span></span>
+          </a>
+          <div class="case-body">
+            <p class="case-store">올댓워시 인천 서구점</p>
+            <h3 class="case-title">브러쉬 없는 노터치 세차?? 과연… 잘된다 VS 안된다! 직접 실험해 봤습니다</h3>
+            <p class="case-fact">포르쉐·BMW·신차 3대를 직접 세차해 전후를 비교한 실사용 리뷰 · 24시간 무인 키오스크 운영</p>
+          </div>
+          <div class="case-foot">
+            <a class="case-btn" href="https://www.youtube.com/watch?v=-RXob2EGIFw" target="_blank" rel="noopener">시연 영상 보기 ▶</a>
+          </div>
+        </article>
+      </div>
+
+      <p class="cases-note">
+        ※ 영상은 각 지점 촬영 시점 기준이며, 지점별 영업시간·세차 코스·부대시설은 운영 방침에 따라 달라질 수 있습니다.<br>
+        ※ 영상 속 세차기는 설치 시점에 따라 모델이 다를 수 있습니다. 방문 전 지점 운영 정보를 확인해 주세요.
+      </p>
     </div>
   </section>
 
