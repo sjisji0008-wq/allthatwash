@@ -1481,25 +1481,21 @@
     .aw-chat-chips {
       flex-shrink: 0;
       display: flex;
-      gap: 6px;
-      padding: 9px 12px;
-      overflow-x: auto;
-      overflow-y: hidden;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 8px 11px;
       border-top: 1px solid var(--line);
       background: #ffffff;
-      scrollbar-width: none;
-      -webkit-overflow-scrolling: touch;
     }
-    .aw-chat-chips::-webkit-scrollbar { display: none; }
     .aw-chip {
       flex: 0 0 auto;
-      padding: 7px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
       border: 1px solid #c7d2fe;
       background: #f5f7ff;
       color: #1e3a8a;
       font-family: inherit;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
@@ -1555,6 +1551,17 @@
         border-radius: 18px;
       }
       .aw-chat-fab { right: 84px; bottom: calc(18px + env(safe-area-inset-bottom)); }
+      .aw-chat-chips {
+        flex-wrap: nowrap;
+        gap: 6px;
+        padding: 9px 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+      }
+      .aw-chat-chips::-webkit-scrollbar { display: none; }
+      .aw-chip { padding: 7px 12px; font-size: 12px; }
       .aw-msg { max-width: 94%; }
       .aw-bot-row { max-width: 96%; }
     }
