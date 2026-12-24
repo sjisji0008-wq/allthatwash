@@ -1214,6 +1214,369 @@
       justify-content: center;
       line-height: 1.15;
     }
+
+    /* ===== 무료 안내 챗봇 위젯 (클라이언트 사이드) ===== */
+    @keyframes awFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-6px) scale(1.035); }
+    }
+    @keyframes awGlowPulse {
+      0%, 100% { opacity: 0.42; transform: scale(0.96); }
+      50% { opacity: 0.78; transform: scale(1.1); }
+    }
+    @keyframes awRingPulse {
+      0%, 100% { opacity: 0.55; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.07); }
+    }
+    @keyframes awHoverBounce {
+      0% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.13) rotate(-9deg); }
+      68% { transform: scale(1.06) rotate(7deg); }
+      100% { transform: scale(1.1) rotate(-4deg); }
+    }
+    @keyframes awAvatarFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    .aw-chat-fab {
+      position: fixed;
+      right: 84px;
+      bottom: calc(18px + env(safe-area-inset-bottom));
+      z-index: 95;
+      width: 62px;
+      height: 62px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      animation: awFloat 3.6s ease-in-out infinite;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .aw-chat-fab::before {
+      content: "";
+      position: absolute;
+      inset: -7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #102080 0%, #602080 52%, #f03090 100%);
+      filter: blur(8px);
+      z-index: -1;
+      animation: awGlowPulse 2.9s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .aw-chat-fab::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #102080 0%, #602080 52%, #f03090 100%);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+      animation: awRingPulse 2.9s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .aw-fab-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2.5px solid transparent;
+      background: linear-gradient(#ffffff, #ffffff) padding-box, linear-gradient(135deg, #102080 0%, #602080 52%, #f03090 100%) border-box;
+      box-shadow: 0 10px 26px rgba(16, 32, 128, 0.3);
+      transition: box-shadow 0.18s ease;
+    }
+    .aw-fab-face {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      border-radius: 50%;
+      pointer-events: none;
+      user-select: none;
+    }
+    .aw-fab-x { display: none; color: #ffffff; }
+    .aw-chat-fab:hover .aw-fab-inner {
+      animation: awHoverBounce 0.55s ease forwards;
+      box-shadow: 0 14px 32px rgba(96, 32, 128, 0.36);
+    }
+    .aw-chat-fab:active .aw-fab-inner { transform: scale(0.96); }
+    .aw-chat-fab.open { animation: none; }
+    .aw-chat-fab.open::before,
+    .aw-chat-fab.open::after { animation: none; opacity: 0; }
+    .aw-chat-fab.open .aw-fab-inner {
+      background: linear-gradient(135deg, #102080 0%, #602080 52%, #f03090 100%);
+      border-color: #ffffff;
+    }
+    .aw-chat-fab.open .aw-fab-face { display: none; }
+    .aw-chat-fab.open .aw-fab-x { display: block; }
+    .aw-chat-fab.open:hover .aw-fab-inner { animation: none; transform: scale(1.06) rotate(0deg); }
+
+    .aw-chat-window {
+      --aw-grad: linear-gradient(135deg, #102080 0%, #602080 52%, #f03090 100%);
+      position: fixed;
+      right: 18px;
+      bottom: calc(90px + env(safe-area-inset-bottom));
+      z-index: 120;
+      width: 392px;
+      max-width: calc(100vw - 24px);
+      height: 620px;
+      max-height: calc(100vh - 180px);
+      max-height: calc(100dvh - 180px);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(6, 16, 33, 0.28);
+      font-family: inherit;
+      text-align: left;
+    }
+    .aw-chat-window.open {
+      display: flex;
+      transform-origin: calc(100% - 8px) calc(100% + 30px);
+      animation: awChatIn 0.28s cubic-bezier(0.2, 0.8, 0.25, 1);
+    }
+    @keyframes awChatIn {
+      from { opacity: 0; transform: translateY(18px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .aw-chat-head {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--aw-grad);
+      color: #ffffff;
+    }
+    .aw-chat-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 4px 12px rgba(16, 32, 128, 0.28);
+      overflow: hidden;
+      flex-shrink: 0;
+      animation: awAvatarFloat 3.8s ease-in-out infinite;
+    }
+    .aw-chat-avatar img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+    }
+    .aw-chat-title { flex: 1 1 auto; min-width: 0; line-height: 1.32; }
+    .aw-chat-title strong { display: block; font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .aw-chat-title span { display: block; font-size: 11.5px; font-weight: 600; color: #bae6fd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .aw-chat-close {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .aw-chat-close:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .aw-chat-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 16px 13px 10px;
+      background: linear-gradient(180deg, #f6f8fc 0%, #ffffff 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overscroll-behavior: contain;
+    }
+    .aw-bot-row {
+      align-self: flex-start;
+      display: flex;
+      align-items: flex-end;
+      gap: 7px;
+      max-width: 94%;
+    }
+    .aw-bot-avatar {
+      display: block;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 42%;
+      background: #ffffff;
+      border: 2px solid #f3d4ec;
+      box-shadow: 0 2px 8px rgba(16, 32, 128, 0.14);
+      flex-shrink: 0;
+      animation: awAvatarFloat 4.2s ease-in-out infinite;
+    }
+    .aw-msg {
+      max-width: 88%;
+      padding: 11px 13px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
+    .aw-msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+      color: #ffffff;
+      font-weight: 600;
+      border-top-right-radius: 5px;
+    }
+    .aw-msg.bot {
+      align-self: flex-start;
+      max-width: 100%;
+      min-width: 0;
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-top-left-radius: 5px;
+      box-shadow: var(--shadow-sm);
+    }
+    .aw-msg.bot p { margin: 0 0 7px; }
+    .aw-msg.bot p:last-child { margin-bottom: 0; }
+    .aw-msg.bot .aw-msg-title { font-weight: 800; color: var(--navy); font-size: 14px; }
+    .aw-typing { color: var(--ink-muted); font-size: 12.5px; }
+    .aw-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .aw-act {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .aw-act:hover { background: #dbeafe; }
+    .aw-act-primary { border: none; background: var(--aw-grad, var(--cta-grad)); color: #ffffff; }
+    .aw-act-primary:hover { background: var(--aw-grad, var(--cta-grad)); filter: brightness(1.05); }
+
+    .aw-chat-chips {
+      flex-shrink: 0;
+      display: flex;
+      gap: 6px;
+      padding: 9px 12px;
+      overflow-x: auto;
+      overflow-y: hidden;
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .aw-chat-chips::-webkit-scrollbar { display: none; }
+    .aw-chip {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #c7d2fe;
+      background: #f5f7ff;
+      color: #1e3a8a;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .aw-chip:hover { background: #e0e7ff; }
+
+    .aw-chat-input {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px calc(10px + env(safe-area-inset-bottom) * 0.4);
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+    }
+    .aw-chat-input input {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 44px;
+      padding: 0 15px;
+      border: 1px solid #d1d5db;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #ffffff;
+    }
+    .aw-chat-input input:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.16); }
+    .aw-chat-send {
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: var(--aw-grad, var(--cta-grad));
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .aw-chat-send:active { transform: scale(0.96); }
+
+    @media (max-width: 480px) {
+      .aw-chat-window {
+        right: 12px;
+        left: 12px;
+        width: auto;
+        max-width: calc(100vw - 24px);
+        bottom: calc(88px + env(safe-area-inset-bottom));
+        height: min(640px, calc(100vh - 160px));
+        height: min(640px, calc(100dvh - 160px));
+        border-radius: 18px;
+      }
+      .aw-chat-fab { right: 84px; bottom: calc(18px + env(safe-area-inset-bottom)); }
+      .aw-msg { max-width: 94%; }
+      .aw-bot-row { max-width: 96%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aw-chat-fab,
+      .aw-chat-fab::before,
+      .aw-chat-fab::after,
+      .aw-fab-inner,
+      .aw-chat-avatar,
+      .aw-bot-avatar,
+      .aw-chat-window.open {
+        animation: none !important;
+        transition: none !important;
+      }
+      .aw-chat-fab:hover .aw-fab-inner,
+      .aw-chat-fab.open:hover .aw-fab-inner { animation: none !important; transform: none !important; }
+      .aw-chat-fab::before,
+      .aw-chat-fab::after { opacity: 0.55; }
+      .aw-chat-fab.open::before,
+      .aw-chat-fab.open::after { opacity: 0; }
+    }
   </style>
 </head>
 <body>
@@ -1802,6 +2165,35 @@
     </button>
   </div>
 
+  <!-- 무료 안내 챗봇 (클라이언트 사이드 · 외부 API 없음) -->
+  <button class="aw-chat-fab" id="aw-chat-fab" type="button" aria-label="올댓워시 안내 챗봇 열기" aria-controls="aw-chat-window" aria-expanded="false">
+    <span class="aw-fab-inner">
+      <img class="aw-fab-face" src="images/chatbot-avatar.png" alt="" width="384" height="384" />
+      <svg class="aw-fab-x" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </span>
+  </button>
+
+  <section class="aw-chat-window" id="aw-chat-window" role="dialog" aria-label="올댓워시 안내 챗봇" aria-modal="false">
+    <header class="aw-chat-head">
+      <div class="aw-chat-avatar"><img src="images/chatbot-avatar.png" alt="올댓워시 안내 챗봇 캐릭터" width="384" height="384" /></div>
+      <div class="aw-chat-title">
+        <strong>올댓워시 안내 챗봇</strong>
+        <span>서정일 본부장 · 010-7931-5785</span>
+      </div>
+      <button type="button" class="aw-chat-close" id="aw-chat-close" aria-label="챗봇 닫기">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+      </button>
+    </header>
+    <div class="aw-chat-body" id="aw-chat-body" role="log" aria-live="polite" aria-relevant="additions text"></div>
+    <div class="aw-chat-chips" id="aw-chat-chips" aria-label="빠른 메뉴"></div>
+    <form class="aw-chat-input" id="aw-chat-form" autocomplete="off">
+      <input type="text" id="aw-chat-text" placeholder="궁금한 내용을 입력해 주세요" aria-label="챗봇 질문 입력" maxlength="200" />
+      <button type="submit" class="aw-chat-send" aria-label="질문 보내기">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      </button>
+    </form>
+  </section>
+
   <script>
     const toggle = document.getElementById("menu-toggle");
     const drawer = document.getElementById("mobile-drawer");
@@ -1892,6 +2284,528 @@
         showStatus("err", "접수가 되지 않았습니다. 잠시 후 다시 시도하시거나<br>010-7931-5785 로 전화·문자 주세요.");
       }
     });
+  </script>
+
+  <script>
+    /* ===== 무료 안내 챗봇 (키워드 매칭 · 외부 API/키 없음) ===== */
+    (function () {
+      "use strict";
+
+      var WIN = document.getElementById("aw-chat-window");
+      var FAB = document.getElementById("aw-chat-fab");
+      var CLOSE = document.getElementById("aw-chat-close");
+      var BODY = document.getElementById("aw-chat-body");
+      var CHIPS = document.getElementById("aw-chat-chips");
+      var FORM = document.getElementById("aw-chat-form");
+      var INPUT = document.getElementById("aw-chat-text");
+
+      var TEL = "tel:010-7931-5785";
+      var SMS = "sms:010-7931-5785";
+      var MAIL = "mailto:sjisji0008@gmail.com";
+
+      var opened = false;
+
+      var QUICK = [
+        { label: "모델 비교", intent: "models" },
+        { label: "핵심 기술·부품", intent: "tech" },
+        { label: "부지·창업 유형", intent: "startup" },
+        { label: "운영 솔루션", intent: "systems" },
+        { label: "실제 시연 영상", intent: "videos" },
+        { label: "오픈 예정 지점", intent: "coming" },
+        { label: "아산 전시장 참관", intent: "showroom" },
+        { label: "견적·상담 신청", intent: "quote" }
+      ];
+
+      var UPCOMING = [
+        { names: ["화성"], name: "화성점", addr: "경기도 화성시 만세구", extra: "참고로 화성에는 운영 중인 올댓워시 화성 수원대주유소점(경기 화성시 병점구 효행로 568)과 올댓워시 화성점(경기 화성시 양감면 정문송산로 138-1)의 시연 영상이 있습니다." },
+        { names: ["원성", "천안"], name: "천안 원성점", addr: "충청남도 천안시 동남구 천안대로 724", extra: "참고로 천안에는 본사 직영 올댓워시 천안백석점과 천안 차암점의 시연 영상이 있습니다." },
+        { names: ["이천"], name: "이천점", addr: "경기도 이천시 갈산로 111", extra: "" },
+        { names: ["상주", "함창"], name: "상주 제일주유소점", addr: "경상북도 상주시 함창읍 함창로 512", extra: "" },
+        { names: ["마산", "창원"], name: "마산점", addr: "경상남도 창원시 마산회원구", extra: "" },
+        { names: ["산청"], name: "산청점", addr: "경상남도 산청군 산청읍 웅석봉로86번길 9-6", extra: "" },
+        { names: ["태안"], name: "태안점", addr: "충청남도 태안군", extra: "" },
+        { names: ["전주", "혁신도시", "완주"], name: "전주 혁신도시점", addr: "전북특별자치도 완주군 이서면 갈산신흥길 3-20", extra: "" }
+      ];
+
+      function actScroll(label, sel, primary) { return { label: label, scroll: sel, primary: !!primary }; }
+      function actLink(label, href, primary, external) { return { label: label, href: href, primary: !!primary, external: !!external }; }
+
+      function replyWelcome() {
+        return {
+          title: "안녕하세요! 올댓워시 안내 챗봇입니다.",
+          lines: [
+            "노터치 자동세차기 라인업부터 핵심 기술·부품, 부지·창업 유형, 운영 솔루션, 실제 시연 영상, 오픈 예정 지점, 아산 전시장 참관까지 궁금한 점을 안내해 드립니다.",
+            "아래 빠른 메뉴를 누르시거나 궁금한 내용을 직접 입력해 주세요."
+          ]
+        };
+      }
+
+      function replyGreeting() {
+        return {
+          title: "안녕하세요! 올댓워시 안내 챗봇입니다.",
+          lines: ["궁금한 항목을 아래 빠른 메뉴에서 선택하시거나, 알고 싶은 내용을 직접 입력해 주세요."]
+        };
+      }
+
+      function replyThanks() {
+        return {
+          lines: ["도움이 되었다니 다행입니다. 추가로 궁금한 점은 빠른 메뉴를 눌러 주시거나, 서정일 본부장 직통(010-7931-5785)으로 편하게 문의해 주세요."],
+          actions: [actLink("전화 상담", TEL, false), actScroll("상담 폼으로 이동", "#contact")]
+        };
+      }
+
+      function replyModels() {
+        return {
+          title: "🚗 고성능 노터치 세차기 라인업 (4종)",
+          lines: [
+            "• AT-9000 PLUS (ELDA PLUS · 4.5세대) — 세척력과 운영 효율의 균형을 맞춘 모델로 도심형 무인 세차장에 최적화되어 있습니다.\n일반 / 고속 세차 모드 전환 · LED 디스플레이 & 음성 안내 · VSD 저전력 분할 건조",
+            "• AT-9000 DOUBLE (ELDA DOUBLE · 4세대) — 대형 부지와 높은 회전율을 요구하는 메인 매장을 위한 프리미엄 하이엔드 더블 모델입니다.\n설치 16,500 × 4,000 × 3,350 mm · 세차 차량 최대 5,500 × 2,200 mm · 3 IN 1 일체형 고내구성 설계",
+            "• AT-8000 PLUS (FELOKI 370˚ · 5세대 최신) — 370° 입체 고압 분사와 지능형 차량 형상 감지를 적용한 5세대 차세대 프리미엄 모델입니다.\n370° 입체 분사 사각지대 최소화 · 서보 주행 & 충돌 방지 시스템 · 신규 창업·프리미엄 매장 추천",
+            "• AT-7000 PLUS (RIA 360˚ · 스마트 360˚) — 공간 활용도가 뛰어나 주유소 여유 공간이나 기존 세차 베이 리모델링에 효율적인 실속형 모델입니다.\n콤팩트 설치 & 합리적 투자비 · 주유소 유휴 부지 특화 · 키오스크·QR 할인권 연동",
+            "매장 규모, 차량 동선, 예상 이용량에 맞춰 제안해 드립니다. 원하시는 모델 이름(예: AT-9000 DOUBLE)을 입력하시면 상세 스펙을 안내해 드립니다."
+          ],
+          actions: [actScroll("세차기 라인업 보기", "#machines", true), actLink("전화 상담", TEL), actScroll("상담 폼으로 이동", "#contact")]
+        };
+      }
+
+      function replyModelDetail(kind) {
+        var map = {
+          "9000p": {
+            title: "AT-9000 PLUS (ELDA PLUS · 4.5세대)",
+            lines: [
+              "세척력과 운영 효율의 균형을 맞춘 4.5세대 모델로 도심형 무인 세차장에 최적화되어 있습니다.",
+              "• 일반 / 고속 세차 모드 전환",
+              "• LED 디스플레이 & 음성 안내",
+              "• VSD 저전력 분할 건조"
+            ]
+          },
+          "9000d": {
+            title: "AT-9000 DOUBLE (ELDA DOUBLE · 4세대)",
+            lines: [
+              "대형 부지와 높은 회전율을 요구하는 메인 매장을 위한 프리미엄 하이엔드 더블 모델입니다.",
+              "• 설치: 16,500 × 4,000 × 3,350 mm",
+              "• 세차 차량: 최대 5,500 × 2,200 mm",
+              "• 3 IN 1 일체형 고내구성 설계"
+            ]
+          },
+          "8000p": {
+            title: "AT-8000 PLUS (FELOKI 370˚ · 5세대 최신)",
+            lines: [
+              "370° 입체 고압 분사와 지능형 차량 형상 감지를 적용한 5세대 차세대 프리미엄 모델입니다.",
+              "• 370° 입체 분사 사각지대 최소화",
+              "• 서보 주행 & 충돌 방지 시스템",
+              "• 신규 창업·프리미엄 매장 추천"
+            ]
+          },
+          "7000p": {
+            title: "AT-7000 PLUS (RIA 360˚ · 스마트 360˚)",
+            lines: [
+              "공간 활용도가 뛰어나 주유소 여유 공간이나 기존 세차 베이 리모델링에 효율적인 실속형 모델입니다.",
+              "• 콤팩트 설치 & 합리적 투자비",
+              "• 주유소 유휴 부지 특화",
+              "• 키오스크·QR 할인권 완벽 연동"
+            ]
+          }
+        };
+        var info = map[kind];
+        var lines = info.lines.concat(["설치 가능 여부와 정확한 견적은 부지 조건·전기·배수·모델 구성에 따라 달라서, 서정일 본부장님이 맞춤으로 안내해 드립니다."]);
+        return {
+          title: info.title,
+          lines: lines,
+          actions: [actScroll("세차기 라인업 전체 보기", "#machines", true), actLink("전화 상담", TEL), actScroll("상담 폼으로 이동", "#contact")]
+        };
+      }
+
+      function replyParts() {
+        return {
+          title: "⚙️ 글로벌 톱티어 부품 90%+ & 생산물 책임보험",
+          lines: [
+            "지멘스·슈나이더·NSK·메가다인 등 검증된 부품을 적용한 고내구성 자동세차기입니다.",
+            "벤처기업·ISO 9001·CE 인증 및 삼성화재 생산물배상책임보험(최대 1억 원)에 가입되어 있습니다.",
+            "그 밖에도 90~100Bar 초고압수 & 실시간 충돌 방지, SUS 304 풀 스테인리스 & 3 IN 1 일체형, 분할 건조 시스템(특허 제10-2980540호)을 갖췄습니다."
+          ],
+          actions: [actScroll("핵심 기술 자세히 보기", "#about", true), actScroll("상담 폼으로 이동", "#contact"), actLink("전화 상담", TEL)]
+        };
+      }
+
+      function replyTech() {
+        return {
+          title: "🔧 올댓워시 4가지 핵심 기술",
+          lines: [
+            "① 세척력 & 안전 — 90~100Bar 초고압수 & 실시간 충돌 방지\n브러시 접촉 없이 하부·휠·사이드 3Way 고압수와 특수 제정제로 차량 손상 없이 세척합니다. 이탈 방지 레일과 서보 드라이브 주행으로 사고 리스크를 줄였습니다.",
+            "② 내구성 & 공간 — SUS 304 풀 스테인리스 & 3 IN 1 일체형\n습기에 강한 풀 스테인리스 바디와 450℃ 용융아연도금 프레임을 적용했습니다. 메인박스·고압펌프·케미컬 시스템을 통합해 설치 공간을 줄이고 내구성을 높였습니다.",
+            "③ 특허 건조 — 분할 건조 시스템 (특허 제10-2980540호)\n5.5kW 송풍 모터 6개(상부 4·측면 2)가 구간별로 왕복 분할 작동해 물기를 90% 이상 제거하며, VSD 저전력 모드로 전기료 부담을 낮췄습니다.",
+            "④ 하이엔드 부품 — 글로벌 톱티어 부품 90%+ & 생산물 책임보험\n지멘스·슈나이더·NSK·메가다인 등 검증된 부품을 적용하고, 벤처기업·ISO 9001·CE 인증 및 삼성화재 생산물배상책임보험(최대 1억 원)에 가입되어 있습니다."
+          ],
+          actions: [actScroll("핵심 기술 섹션 보기", "#about", true), actScroll("상담 폼으로 이동", "#contact"), actLink("전화 상담", TEL)]
+        };
+      }
+
+      function replyStartup() {
+        return {
+          title: "🏢 부지·창업 유형 안내",
+          lines: [
+            "• 세차장 창업 희망자 — 창업 계획은 있지만 적합한 부지를 찾기 어려우신 분께 입지와 상권에 맞는 부지를 검토해 연결해 드립니다.",
+            "• ALLTHAT WASH 매칭 & 직영 — 직접 운영이 부담스러우신 토지주는 부지만 제공하시고, 올댓워시가 세차기 설치와 운영을 맡는 고정 임대 / 수익 분배형 본사 직영도 가능합니다.",
+            "• 주유소 · 토지 보유자 — 주유 고객의 세차 수요를 연결해 체류시간을 늘리고, 유휴 공간에서 인건비 부담 없는 안정적 부가 매출을 만드세요.",
+            "부지가 없는 예비 창업자와 활용 방안을 찾는 토지·건물주를 올댓워시가 연결합니다. 예정 지역과 부지 현황을 알려주시면 조건에 맞게 안내해 드립니다."
+          ],
+          actions: [actScroll("부지·창업 섹션 보기", "#partnership", true), actLink("전화 상담", TEL), actLink("문자 문의", SMS), actScroll("상담 폼으로 이동", "#contact")]
+        };
+      }
+
+      function replySystems() {
+        return {
+          title: "💡 시작부터 운영까지 함께하는 창업 솔루션",
+          lines: [
+            "상주 인력 부담 없이 스마트폰과 관제 시스템으로 안정적인 매장 운영이 가능합니다.",
+            "• 고사양 노터치 세차기 — 차량 실시간 형상 인식 · 내구성 강화 설계(3 IN 1) · 하부·휠·사이드 3Way 고압",
+            "• 무인 운영 시스템 — 직관적 키오스크 결제 · 정기 구독 서비스 지원 · 앱 원격 제어 & 관제 센터",
+            "• 고객 관리 시스템 — QR 할인권 · 타임세일 · 자동 마케팅 & 이벤트 · 지점별 단골 재방문 유도",
+            "• 본사 운영 지원 — 오픈 광고 세팅 · 맞춤 홍보 · 운영·시스템·A/S 교육 · 전국 5개 지역본부 신속 대응(천안·수원·광주·대구·부산)"
+          ],
+          actions: [actScroll("운영 시스템 섹션 보기", "#systems", true), actScroll("상담 폼으로 이동", "#contact"), actLink("전화 상담", TEL)]
+        };
+      }
+
+      function replyVideos() {
+        return {
+          title: "▶ 실제 설치 지점 · 세차 시연 영상",
+          lines: [
+            "전국 올댓워시 설치 지점에서 촬영된 유튜브 영상입니다. 아래 버튼을 누르면 바로 확인하실 수 있습니다.",
+            "• 올댓워시 천안백석점 (본사 직영 · 천안) — 충남 천안시 서북구 한들1로 213 · 노터치 자동세차 1BAY + 프라이빗 셀프 게러지 6BAY(게러지 24시간 운영)",
+            "• 올댓워시 화성 수원대주유소점 (주유소형 · 화성) — 경기 화성시 병점구 효행로 568 · 매일 06:00~22:30 · 노터치 자동세차 2BAY",
+            "• 올댓워시 화성점 (양감면 · 24시간) — 경기 화성시 양감면 정문송산로 138-1 · 24시간 운영(우천 시 휴무) · 노터치 자동세차 베이와 드라잉존",
+            "• 올댓워시 천안 차암점 (마스터 엘다 2BAY) — 충남 아산시 음봉면 산동리 230-16 · 08:00~21:00(우천·폭설 시 휴무) · 무료 드라잉존",
+            "• 올댓워시 광주 수완점 (유튜버 협업 · 카비니) — 4세대 노터치 세차기 4BAY · 테슬라 주니퍼Y와 아이오닉6 실제 세차 영상",
+            "• 올댓워시 인천 서구점 (유튜버 협업 · 연못구름) — 포르쉐·BMW·신차 3대 직접 세차 비교 리뷰 · 24시간 무인 키오스크 운영",
+            "※ 영상은 각 지점 촬영 시점 기준이며, 지점별 영업시간·세차 코스·부대시설은 운영 방침에 따라 달라질 수 있습니다. 영상 속 세차기는 설치 시점에 따라 모델이 다를 수 있습니다."
+          ],
+          actions: [
+            actScroll("시연 영상 섹션 보기", "#cases", true),
+            actLink("천안백석점 영상 ▶", "https://www.youtube.com/watch?v=QH0DTek69V0", false, true),
+            actLink("화성 수원대주유소점 영상 ▶", "https://www.youtube.com/shorts/m_eAnNPF4aU", false, true),
+            actLink("화성점(양감면) 영상 ▶", "https://www.youtube.com/watch?v=CNM6VkXDXDM", false, true),
+            actLink("천안 차암점 영상 ▶", "https://www.youtube.com/watch?v=wEhBj9GwYv4", false, true),
+            actLink("광주 수완점 영상 ▶", "https://www.youtube.com/watch?v=eXEDvMOpROg", false, true),
+            actLink("인천 서구점 영상 ▶", "https://www.youtube.com/watch?v=-RXob2EGIFw", false, true)
+          ]
+        };
+      }
+
+      function replyComing(raw) {
+        var t = String(raw || "").replace(/\s+/g, "");
+        var found = null;
+        for (var i = 0; i < UPCOMING.length && !found; i++) {
+          for (var j = 0; j < UPCOMING[i].names.length; j++) {
+            if (t.indexOf(UPCOMING[i].names[j]) !== -1) { found = UPCOMING[i]; break; }
+          }
+        }
+        var lines = [];
+        if (found) {
+          lines.push("문의하신 " + found.name + "은 오픈 예정 지점으로 안내되어 있습니다. 주소는 " + found.addr + "입니다.");
+          lines.push("정확한 오픈 날짜는 홈페이지에 별도로 안내되어 있지 않아, 서정일 본부장 직통(010-7931-5785)으로 확인하시는 것이 가장 정확합니다.");
+          if (found.extra) lines.push(found.extra);
+          lines.push("현재 전국 오픈 예정 지점은 아래 8곳입니다.");
+        } else {
+          lines.push("전국 확산 중인 올댓워시 — 현재 오픈을 준비하고 있는 8개 지점입니다.");
+        }
+        lines.push("• 화성점 — 경기도 화성시 만세구");
+        lines.push("• 천안 원성점 — 충청남도 천안시 동남구 천안대로 724");
+        lines.push("• 이천점 — 경기도 이천시 갈산로 111");
+        lines.push("• 상주 제일주유소점 — 경상북도 상주시 함창읍 함창로 512");
+        lines.push("• 마산점 — 경상남도 창원시 마산회원구");
+        lines.push("• 산청점 — 경상남도 산청군 산청읍 웅석봉로86번길 9-6");
+        lines.push("• 태안점 — 충청남도 태안군");
+        lines.push("• 전주 혁신도시점 — 전북특별자치도 완주군 이서면 갈산신흥길 3-20");
+        lines.push("※ 오픈 예정 지점은 준비 상황에 따라 일정과 상세 주소가 변경될 수 있습니다. 해당 지역 창업·부지 상담은 서정일 본부장 직통(010-7931-5785)으로 문의해 주세요.");
+        return {
+          title: "📍 전국 오픈 예정 지점 (8곳)",
+          lines: lines,
+          actions: [actScroll("오픈 예정 지점 섹션 보기", "#coming-soon", true), actLink("전화 상담", TEL), actLink("문자 문의", SMS)]
+        };
+      }
+
+      function replyShowroom() {
+        return {
+          title: "🏠 본사 전시장 참관 안내 (충남 아산)",
+          lines: [
+            "본사 전시장에서 실제 세척력과 건조 성능을 직접 확인하실 수 있습니다. 직접 세차 품질과 장비를 보시고 결정하세요. 서정일 본부장이 처음부터 끝까지 책임 안내합니다.",
+            "• 위치: 충남 아산시 산동로 125-6 (음봉면 산동리 125-6)",
+            "• 운영: 평일 07:00~22:00 (주말 예약제)",
+            "• 참관 예약: 직통 010-7931-5785 또는 문자·상담 폼으로 예약해 주세요."
+          ],
+          actions: [actLink("참관 예약 전화", TEL, true), actLink("문자로 예약", SMS), actScroll("상담 폼으로 이동", "#contact")]
+        };
+      }
+
+      function replyQuote() {
+        return {
+          title: "💰 견적·상담 신청",
+          lines: [
+            "정확한 견적은 부지 조건·전기·배수·모델 구성에 따라 달라서, 서정일 본부장님이 맞춤 견적으로 안내해 드립니다.",
+            "• 직통 전화: 010-7931-5785 (서정일 본부장)",
+            "• 문자 문의: 010-7931-5785",
+            "• 이메일: sjisji0008@gmail.com",
+            "• 상담 폼: 아래 '상담 폼으로 이동'을 누르면 성함·연락처·관심 분야·예정 지역/부지 현황·문의 내용을 남기실 수 있고, 서정일 본부장이 곧 연락드립니다."
+          ],
+          actions: [actScroll("상담 폼으로 이동", "#contact", true), actLink("전화 상담", TEL), actLink("문자 문의", SMS), actLink("이메일 문의", MAIL)]
+        };
+      }
+
+      function replyContact() {
+        return {
+          title: "📞 서정일 본부장 직통 상담",
+          lines: [
+            "올댓워시 영업/기술 총괄 서정일 본부장이 직접 상담해 드립니다.",
+            "• 직통 전화·문자: 010-7931-5785",
+            "• 이메일: sjisji0008@gmail.com",
+            "• 상담 폼: 홈페이지 하단 '빠른 상담 문의'에서 성함·연락처·관심 분야·예정 지역/부지 현황·문의 내용을 남겨 주세요.",
+            "가격·견적은 부지 조건·전기·배수·모델 구성에 따라 달라서 맞춤 견적으로 안내해 드립니다."
+          ],
+          actions: [actLink("전화 상담", TEL, true), actLink("문자 문의", SMS), actScroll("상담 폼으로 이동", "#contact"), actLink("이메일 문의", MAIL)]
+        };
+      }
+
+      function replyAbout() {
+        return {
+          title: "🏢 자동차와 매장 운영을 모두 아는 기업, 올댓워시",
+          lines: [
+            "단순히 기계만 판매하지 않습니다. 직영 매장에서 검증한 세척력, 내구성, 무인 운영 시스템과 전국 5개 지역본부 A/S 체계를 함께 제공합니다.",
+            "• 누적 장비 납품: 75+",
+            "• 전국 운영 지점: 28개",
+            "• APP 등록 차량: 15,557",
+            "• 2025년 누적 세차 횟수: 404,500",
+            "• 전국 A/S 본부: 천안 · 수원 · 광주 · 대구 · 부산"
+          ],
+          actions: [actScroll("회사 소개 섹션 보기", "#about", true), actScroll("상담 폼으로 이동", "#contact"), actLink("전화 상담", TEL)]
+        };
+      }
+
+      function replyFallback() {
+        return {
+          lines: [
+            "죄송합니다. 입력하신 내용은 아직 바로 안내드리기 어렵습니다.",
+            "아래 빠른 메뉴에서 궁금한 항목을 선택하시거나, 서정일 본부장 직통(010-7931-5785)·문자·상담 폼으로 문의해 주시면 정확하게 안내해 드립니다."
+          ],
+          actions: [actLink("전화 상담", TEL, true), actLink("문자 문의", SMS), actScroll("상담 폼으로 이동", "#contact")]
+        };
+      }
+
+      /* 키워드 가중치 매칭 (공백 제거·소문자 기준) */
+      var INTENTS = [
+        { id: "models", kw: [["모델", 3], ["라인업", 4], ["세차기", 2], ["기계", 2], ["종류", 2], ["at-9000", 5], ["at9000", 5], ["at-8000", 5], ["at8000", 5], ["at-7000", 5], ["at7000", 5], ["엘다", 4], ["elda", 4], ["펠로키", 4], ["feloki", 4], ["리아", 4], ["double", 4], ["더블", 3], ["plus", 2], ["9000", 4], ["8000", 4], ["7000", 4], ["추천", 1]] },
+        { id: "parts", kw: [["부품", 4], ["지멘스", 5], ["시멘스", 5], ["siemens", 5], ["슈나이더", 5], ["schneider", 5], ["nsk", 5], ["메가다인", 5], ["하이엔드", 3], ["보험", 3], ["인증", 3], ["iso", 3], ["벤처", 2]] },
+        { id: "tech", kw: [["기술", 3], ["고압", 3], ["90bar", 3], ["100bar", 3], ["스테인리스", 4], ["sus", 3], ["건조", 3], ["특허", 3], ["세척력", 3], ["내구성", 3], ["성능", 2], ["vsd", 3], ["충돌", 2], ["제정제", 3], ["3way", 3], ["원리", 2]] },
+        { id: "startup", kw: [["부지", 4], ["땅", 2], ["토지", 4], ["주유소", 4], ["임대", 3], ["창업", 3], ["유휴", 3], ["매칭", 4], ["직영", 3], ["수익분배", 4], ["입지", 3]] },
+        { id: "systems", kw: [["키오스크", 4], ["관제", 4], ["원격", 4], ["마케팅", 4], ["솔루션", 4], ["운영", 2], ["구독", 3], ["할인권", 3], ["타임세일", 3], ["무인", 2], ["시스템", 3], ["광고", 2], ["홍보", 2], ["이벤트", 2], ["교육", 2], ["a/s", 3], ["관리", 2], ["앱", 2]] },
+        { id: "videos", kw: [["영상", 4], ["유튜브", 5], ["youtube", 5], ["시연", 4], ["썸네일", 2], ["리뷰", 2], ["후기", 2], ["사례", 2]] },
+        { id: "coming", kw: [["오픈", 3], ["예정", 3], ["신규", 2], ["화성", 2], ["천안", 2], ["이천", 2], ["상주", 2], ["마산", 2], ["산청", 2], ["태안", 2], ["전주", 2], ["완주", 2], ["창원", 2], ["언제", 2], ["지점", 1]] },
+        { id: "showroom", kw: [["전시장", 5], ["아산", 4], ["참관", 5], ["방문", 3], ["예약", 3], ["위치", 2], ["오시는", 2], ["주말", 2]] },
+        { id: "quote", kw: [["가격", 6], ["견적", 6], ["비용", 5], ["얼마", 5], ["금액", 5], ["투자비", 4], ["설치비", 4], ["견적서", 6], ["가격표", 6], ["예산", 3], ["상담신청", 5]] },
+        { id: "contact", kw: [["전화", 4], ["문자", 4], ["연락", 4], ["문의", 3], ["본부장", 4], ["서정일", 4], ["이메일", 4], ["메일", 3], ["카톡", 3], ["sms", 3], ["tel", 2], ["연락처", 4], ["상담", 3], ["신청", 2], ["폼", 2]] },
+        { id: "about", kw: [["회사", 4], ["기업", 3], ["소개", 3], ["실적", 4], ["납품", 4], ["누적", 4], ["등록차량", 4], ["운영지점", 2], ["지표", 3], ["404", 2], ["15557", 3]] },
+        { id: "thanks", kw: [["고마", 5], ["감사", 5], ["땡큐", 5], ["thank", 5]] },
+        { id: "greeting", kw: [["안녕", 4], ["하이", 2], ["hello", 4], ["반가", 3]] }
+      ];
+
+      function pickIntent(raw) {
+        var t = String(raw || "").toLowerCase().replace(/[\s\u00a0]+/g, "");
+        var best = null;
+        var bestScore = 0;
+        for (var i = 0; i < INTENTS.length; i++) {
+          var it = INTENTS[i];
+          var score = 0;
+          for (var j = 0; j < it.kw.length; j++) {
+            if (t.indexOf(it.kw[j][0]) !== -1) score += it.kw[j][1];
+          }
+          if (score > bestScore) { bestScore = score; best = it.id; }
+        }
+        return best;
+      }
+
+      function detectModel(raw) {
+        var t = String(raw || "").toLowerCase();
+        if (/9000/.test(t) && /(double|더블)/.test(t)) return "9000d";
+        if (/(double|더블)/.test(t) && !/9000|plus|플러스|엘다/.test(t)) return "9000d";
+        if (/9000|elda|엘다/.test(t)) return "9000p";
+        if (/8000|feloki|펠로키/.test(t)) return "8000p";
+        if (/7000|\bria\b|리아/.test(t)) return "7000p";
+        return null;
+      }
+
+      function buildReply(raw, directIntent) {
+        var id = directIntent || pickIntent(raw) || "fallback";
+        switch (id) {
+          case "models": {
+            var m = detectModel(raw);
+            return m ? replyModelDetail(m) : replyModels();
+          }
+          case "parts": return replyParts();
+          case "tech": return replyTech();
+          case "startup": return replyStartup();
+          case "systems": return replySystems();
+          case "videos": return replyVideos();
+          case "coming": return replyComing(raw);
+          case "showroom": return replyShowroom();
+          case "quote": return replyQuote();
+          case "contact": return replyContact();
+          case "about": return replyAbout();
+          case "thanks": return replyThanks();
+          case "greeting": return replyGreeting();
+          default: return replyFallback();
+        }
+      }
+
+      function isMobile() { return window.matchMedia("(max-width: 767px)").matches; }
+
+      function scrollToSection(sel) {
+        var el = document.querySelector(sel);
+        var mobile = isMobile();
+        if (mobile) closeChat();
+        if (!el) return;
+        setTimeout(function () { el.scrollIntoView({ behavior: "smooth", block: "start" }); }, mobile ? 60 : 0);
+      }
+
+      function makeActionEl(a) {
+        if (a.scroll) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "aw-act" + (a.primary ? " aw-act-primary" : "");
+          b.textContent = a.label;
+          b.addEventListener("click", function () { scrollToSection(a.scroll); });
+          return b;
+        }
+        var link = document.createElement("a");
+        link.className = "aw-act" + (a.primary ? " aw-act-primary" : "");
+        link.href = a.href;
+        link.textContent = a.label;
+        if (a.external) { link.target = "_blank"; link.rel = "noopener"; }
+        return link;
+      }
+
+      function appendMessage(node) {
+        BODY.appendChild(node);
+        BODY.scrollTop = BODY.scrollHeight;
+      }
+
+      function appendUser(text) {
+        var d = document.createElement("div");
+        d.className = "aw-msg user";
+        d.textContent = text;
+        appendMessage(d);
+      }
+
+      function makeBotRow(bubble) {
+        var row = document.createElement("div");
+        row.className = "aw-bot-row";
+        var av = document.createElement("img");
+        av.className = "aw-bot-avatar";
+        av.src = "images/chatbot-avatar.png";
+        av.alt = "올댓워시 안내 챗봇";
+        av.width = 384;
+        av.height = 384;
+        row.appendChild(av);
+        row.appendChild(bubble);
+        return row;
+      }
+
+      function appendBot(reply) {
+        var wrap = document.createElement("div");
+        wrap.className = "aw-msg bot";
+        if (reply.title) {
+          var t = document.createElement("p");
+          t.className = "aw-msg-title";
+          t.textContent = reply.title;
+          wrap.appendChild(t);
+        }
+        var lines = reply.lines || [];
+        for (var i = 0; i < lines.length; i++) {
+          var p = document.createElement("p");
+          p.textContent = lines[i];
+          wrap.appendChild(p);
+        }
+        if (reply.actions && reply.actions.length) {
+          var box = document.createElement("div");
+          box.className = "aw-links";
+          for (var k = 0; k < reply.actions.length; k++) {
+            box.appendChild(makeActionEl(reply.actions[k]));
+          }
+          wrap.appendChild(box);
+        }
+        appendMessage(makeBotRow(wrap));
+      }
+
+      function respond(buildFn) {
+        var typing = document.createElement("div");
+        typing.className = "aw-msg bot aw-typing";
+        typing.textContent = "답변을 준비하고 있어요…";
+        var typingRow = makeBotRow(typing);
+        appendMessage(typingRow);
+        setTimeout(function () {
+          if (typingRow.parentNode) typingRow.parentNode.removeChild(typingRow);
+          appendBot(buildFn());
+        }, 240);
+      }
+
+      function handleQuery(text, directIntent) {
+        var trimmed = String(text || "").trim();
+        if (!trimmed) return;
+        appendUser(trimmed);
+        INPUT.value = "";
+        respond(function () { return buildReply(trimmed, directIntent); });
+      }
+
+      function openChat() {
+        WIN.classList.add("open");
+        FAB.classList.add("open");
+        FAB.setAttribute("aria-expanded", "true");
+        FAB.setAttribute("aria-label", "올댓워시 안내 챗봇 닫기");
+        if (!opened) {
+          opened = true;
+          appendBot(replyWelcome());
+        }
+        BODY.scrollTop = BODY.scrollHeight;
+        if (!isMobile()) {
+          setTimeout(function () { try { INPUT.focus(); } catch (e) {} }, 90);
+        }
+      }
+
+      function closeChat() {
+        WIN.classList.remove("open");
+        FAB.classList.remove("open");
+        FAB.setAttribute("aria-expanded", "false");
+        FAB.setAttribute("aria-label", "올댓워시 안내 챗봇 열기");
+      }
+
+      /* 빠른 메뉴 칩 */
+      for (var qi = 0; qi < QUICK.length; qi++) {
+        (function (q) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "aw-chip";
+          btn.textContent = q.label;
+          btn.addEventListener("click", function () { handleQuery(q.label, q.intent); });
+          CHIPS.appendChild(btn);
+        })(QUICK[qi]);
+      }
+
+      FAB.addEventListener("click", function () {
+        if (WIN.classList.contains("open")) closeChat(); else openChat();
+      });
+      CLOSE.addEventListener("click", closeChat);
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && WIN.classList.contains("open")) closeChat();
+      });
+
+      FORM.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var v = INPUT.value;
+        if (!v.trim()) return;
+        handleQuery(v, null);
+      });
+    })();
   </script>
 </body>
 </html>
