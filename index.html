@@ -913,17 +913,23 @@
     }
 
     .soon-grid {
-      display: grid;
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 16px;
     }
 
+    .soon-grid > .soon-card {
+      flex: 1 1 100%;
+    }
+
     @media (min-width: 560px) {
-      .soon-grid { grid-template-columns: repeat(2, 1fr); }
+      .soon-grid > .soon-card { flex: 0 1 calc((100% - 16px) / 2); }
     }
 
     @media (min-width: 1024px) {
-      .soon-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+      .soon-grid { gap: 18px; }
+      .soon-grid > .soon-card { flex: 0 1 calc((100% - 54px) / 4); }
     }
 
     .soon-card {
@@ -1991,7 +1997,7 @@
         <span class="sec-kicker">COMING SOON</span>
         <h2 class="sec-title">전국 오픈 예정 지점</h2>
         <p class="sec-desc">
-          전국 확산 중인 올댓워시 — 아래 8개 지점이 오픈을 준비하고 있습니다.
+          전국 확산 중인 올댓워시 — 아래 7개 지점이 오픈을 준비하고 있습니다.
         </p>
       </div>
 
@@ -2008,8 +2014,8 @@
         </article>
         <article class="soon-card">
           <span class="soon-badge">오픈 예정</span>
-          <h3 class="soon-name">이천점</h3>
-          <p class="soon-addr">경기도 이천시 갈산로 111</p>
+          <h3 class="soon-name">용인 남사점</h3>
+          <p class="soon-addr">경기도 용인시 처인구 남사읍 완장천로 448-15</p>
         </article>
         <article class="soon-card">
           <span class="soon-badge">오픈 예정</span>
@@ -2020,11 +2026,6 @@
           <span class="soon-badge">오픈 예정</span>
           <h3 class="soon-name">마산점</h3>
           <p class="soon-addr">경상남도 창원시 마산회원구</p>
-        </article>
-        <article class="soon-card">
-          <span class="soon-badge">오픈 예정</span>
-          <h3 class="soon-name">산청점</h3>
-          <p class="soon-addr">경상남도 산청군 산청읍 웅석봉로86번길 9-6</p>
         </article>
         <article class="soon-card">
           <span class="soon-badge">오픈 예정</span>
@@ -2332,12 +2333,17 @@
       var UPCOMING = [
         { names: ["화성"], name: "화성점", addr: "경기도 화성시 만세구", extra: "참고로 화성에는 운영 중인 올댓워시 화성 수원대주유소점(경기 화성시 병점구 효행로 568)과 올댓워시 화성점(경기 화성시 양감면 정문송산로 138-1)의 시연 영상이 있습니다." },
         { names: ["원성", "천안"], name: "천안 원성점", addr: "충청남도 천안시 동남구 천안대로 724", extra: "참고로 천안에는 본사 직영 올댓워시 천안백석점과 천안 차암점의 시연 영상이 있습니다." },
-        { names: ["이천"], name: "이천점", addr: "경기도 이천시 갈산로 111", extra: "" },
+        { names: ["용인", "남사"], name: "용인 남사점", addr: "경기도 용인시 처인구 남사읍 완장천로 448-15", extra: "" },
         { names: ["상주", "함창"], name: "상주 제일주유소점", addr: "경상북도 상주시 함창읍 함창로 512", extra: "" },
         { names: ["마산", "창원"], name: "마산점", addr: "경상남도 창원시 마산회원구", extra: "" },
-        { names: ["산청"], name: "산청점", addr: "경상남도 산청군 산청읍 웅석봉로86번길 9-6", extra: "" },
         { names: ["태안"], name: "태안점", addr: "충청남도 태안군", extra: "" },
         { names: ["전주", "혁신도시", "완주"], name: "전주 혁신도시점", addr: "전북특별자치도 완주군 이서면 갈산신흥길 3-20", extra: "" }
+      ];
+
+      /* 2026-12-24 본사 지도 기준 정식 운영 전환으로 오픈 예정 목록에서 제외된 지점 */
+      var CONVERTED = [
+        { names: ["이천"], name: "이천점", addr: "경기도 이천시 갈산로 111" },
+        { names: ["산청"], name: "산청점", addr: "경상남도 산청군 산청읍 웅석봉로86번길 9-6" }
       ];
 
       function actScroll(label, sel, primary) { return { label: label, scroll: sel, primary: !!primary }; }
@@ -2508,32 +2514,40 @@
 
       function replyComing(raw) {
         var t = String(raw || "").replace(/\s+/g, "");
-        var found = null;
+        var found = null, conv = null;
         for (var i = 0; i < UPCOMING.length && !found; i++) {
           for (var j = 0; j < UPCOMING[i].names.length; j++) {
             if (t.indexOf(UPCOMING[i].names[j]) !== -1) { found = UPCOMING[i]; break; }
           }
         }
+        for (var ci = 0; ci < CONVERTED.length && !conv; ci++) {
+          for (var cj = 0; cj < CONVERTED[ci].names.length; cj++) {
+            if (t.indexOf(CONVERTED[ci].names[cj]) !== -1) { conv = CONVERTED[ci]; break; }
+          }
+        }
         var lines = [];
-        if (found) {
+        if (conv) {
+          lines.push("문의하신 " + conv.name + "은 정식 운영 전환 완료되어 오픈 예정 지점 목록에서 제외되었습니다. 주소는 " + conv.addr + "입니다.");
+          lines.push("현재 운영 중인 지점이며, 자세한 운영 정보는 서정일 본부장 직통(010-7931-5785)으로 확인하시는 것이 가장 정확합니다.");
+          lines.push("현재 전국 오픈 예정 지점은 아래 7곳입니다.");
+        } else if (found) {
           lines.push("문의하신 " + found.name + "은 오픈 예정 지점으로 안내되어 있습니다. 주소는 " + found.addr + "입니다.");
           lines.push("정확한 오픈 날짜는 홈페이지에 별도로 안내되어 있지 않아, 서정일 본부장 직통(010-7931-5785)으로 확인하시는 것이 가장 정확합니다.");
           if (found.extra) lines.push(found.extra);
-          lines.push("현재 전국 오픈 예정 지점은 아래 8곳입니다.");
+          lines.push("현재 전국 오픈 예정 지점은 아래 7곳입니다.");
         } else {
-          lines.push("전국 확산 중인 올댓워시 — 현재 오픈을 준비하고 있는 8개 지점입니다.");
+          lines.push("전국 확산 중인 올댓워시 — 현재 오픈을 준비하고 있는 7개 지점입니다.");
         }
         lines.push("• 화성점 — 경기도 화성시 만세구");
         lines.push("• 천안 원성점 — 충청남도 천안시 동남구 천안대로 724");
-        lines.push("• 이천점 — 경기도 이천시 갈산로 111");
+        lines.push("• 용인 남사점 — 경기도 용인시 처인구 남사읍 완장천로 448-15");
         lines.push("• 상주 제일주유소점 — 경상북도 상주시 함창읍 함창로 512");
         lines.push("• 마산점 — 경상남도 창원시 마산회원구");
-        lines.push("• 산청점 — 경상남도 산청군 산청읍 웅석봉로86번길 9-6");
         lines.push("• 태안점 — 충청남도 태안군");
         lines.push("• 전주 혁신도시점 — 전북특별자치도 완주군 이서면 갈산신흥길 3-20");
         lines.push("※ 오픈 예정 지점은 준비 상황에 따라 일정과 상세 주소가 변경될 수 있습니다. 해당 지역 창업·부지 상담은 서정일 본부장 직통(010-7931-5785)으로 문의해 주세요.");
         return {
-          title: "📍 전국 오픈 예정 지점 (8곳)",
+          title: "📍 전국 오픈 예정 지점 (7곳)",
           lines: lines,
           actions: [actScroll("오픈 예정 지점 섹션 보기", "#coming-soon", true), actLink("전화 상담", TEL), actLink("문자 문의", SMS)]
         };
@@ -2613,7 +2627,7 @@
         { id: "startup", kw: [["부지", 4], ["땅", 2], ["토지", 4], ["주유소", 4], ["임대", 3], ["창업", 3], ["유휴", 3], ["매칭", 4], ["직영", 3], ["수익분배", 4], ["입지", 3]] },
         { id: "systems", kw: [["키오스크", 4], ["관제", 4], ["원격", 4], ["마케팅", 4], ["솔루션", 4], ["운영", 2], ["구독", 3], ["할인권", 3], ["타임세일", 3], ["무인", 2], ["시스템", 3], ["광고", 2], ["홍보", 2], ["이벤트", 2], ["교육", 2], ["a/s", 3], ["관리", 2], ["앱", 2]] },
         { id: "videos", kw: [["영상", 4], ["유튜브", 5], ["youtube", 5], ["시연", 4], ["썸네일", 2], ["리뷰", 2], ["후기", 2], ["사례", 2]] },
-        { id: "coming", kw: [["오픈", 3], ["예정", 3], ["신규", 2], ["화성", 2], ["천안", 2], ["이천", 2], ["상주", 2], ["마산", 2], ["산청", 2], ["태안", 2], ["전주", 2], ["완주", 2], ["창원", 2], ["언제", 2], ["지점", 1]] },
+        { id: "coming", kw: [["오픈", 3], ["예정", 3], ["신규", 2], ["화성", 2], ["천안", 2], ["이천", 2], ["산청", 2], ["용인", 2], ["남사", 3], ["상주", 2], ["마산", 2], ["태안", 2], ["전주", 2], ["완주", 2], ["창원", 2], ["언제", 2], ["지점", 1]] },
         { id: "showroom", kw: [["전시장", 5], ["아산", 4], ["참관", 5], ["방문", 3], ["예약", 3], ["위치", 2], ["오시는", 2], ["주말", 2]] },
         { id: "quote", kw: [["가격", 6], ["견적", 6], ["비용", 5], ["얼마", 5], ["금액", 5], ["투자비", 4], ["설치비", 4], ["견적서", 6], ["가격표", 6], ["예산", 3], ["상담신청", 5]] },
         { id: "contact", kw: [["전화", 4], ["문자", 4], ["연락", 4], ["문의", 3], ["본부장", 4], ["서정일", 4], ["이메일", 4], ["메일", 3], ["카톡", 3], ["sms", 3], ["tel", 2], ["연락처", 4], ["상담", 3], ["신청", 2], ["폼", 2]] },
