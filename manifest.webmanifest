@@ -1,0 +1,25 @@
+{
+  "name": "올댓워시 · 서정일 본부장",
+  "short_name": "올댓워시",
+  "description": "고성능 4·5세대 노터치 자동세차기부터 무인 키오스크·원격 관제·부지매칭까지. 서정일 본부장 직통 상담 010-7931-5785",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a1026",
+  "theme_color": "#102080",
+  "icons": [
+    {
+      "src": "images/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

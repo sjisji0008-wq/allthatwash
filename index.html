@@ -18,6 +18,12 @@
   <meta name="twitter:description" content="4·5세대 노터치 세차기 라인업, 실제 지점 시연 영상, 무인 운영 시스템 및 입지·견적 상담 (010-7931-5785)" />
   <meta name="twitter:image" content="https://sjisji0008-wq.github.io/allthatwash/images/og-share.jpg" />
   <link rel="icon" type="image/png" href="images/logo.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#102080" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="올댓워시" />
   <style>
     :root {
       --bg: #ffffff;
@@ -2813,6 +2819,15 @@
         handleQuery(v, null);
       });
     })();
+  </script>
+
+  <script>
+    /* PWA 서비스 워커 등록 (네트워크 우선) */
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", function () {
+        navigator.serviceWorker.register("./sw.js").catch(function () {});
+      });
+    }
   </script>
 </body>
 </html>
