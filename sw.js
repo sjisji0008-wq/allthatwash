@@ -1,5 +1,5 @@
 /* 올댓워시 홈페이지 서비스 워커 — 네트워크 우선(항상 최신), 오프라인 시 캐시 폴백 */
-const CACHE_NAME = "allthatwash-v4";
+const CACHE_NAME = "allthatwash-v5";
 const CORE_ASSETS = [
   "./",
   "./index.html",
