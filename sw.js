@@ -1,5 +1,5 @@
 /* 올댓워시 홈페이지 서비스 워커 — 네트워크 우선(항상 최신), 오프라인 시 캐시 폴백 */
-const CACHE_NAME = "allthatwash-v1";
+const CACHE_NAME = "allthatwash-v3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -7,9 +7,9 @@ const CORE_ASSETS = [
   "./images/logo.png",
   "./images/og-share.jpg",
   "./images/chatbot-avatar.png",
-  "./images/app-icon-192.png",
-  "./images/app-icon-512.png",
-  "./images/apple-touch-icon.png"
+  "./images/app-icon-192.png?v=3",
+  "./images/app-icon-512.png?v=3",
+  "./images/apple-touch-icon.png?v=3"
 ];
 
 self.addEventListener("install", (event) => {
