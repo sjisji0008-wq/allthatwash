@@ -198,21 +198,152 @@
       top: 70px;
       left: 0;
       right: 0;
+      max-height: calc(100vh - 70px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
       background: #ffffff;
       border-bottom: 1px solid var(--line);
-      padding: 16px 20px 22px;
+      border-radius: 0 0 22px 22px;
+      padding: 12px 18px calc(18px + env(safe-area-inset-bottom));
       z-index: 99;
-      box-shadow: var(--shadow-md);
+      box-shadow: 0 18px 44px rgba(16, 32, 128, 0.20);
     }
 
-    .mobile-drawer.open { display: block; }
-    .mobile-drawer a {
-      display: block;
-      padding: 11px 4px;
-      font-size: 15.5px;
-      font-weight: 600;
-      border-bottom: 1px solid #f3f4f6;
+    .mobile-drawer.open { display: block; animation: mdIn 0.18s ease-out; }
+    @keyframes mdIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+    .md-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 2px 4px 12px;
+      border-bottom: 1px solid #eef2f7;
     }
+    .md-head-name {
+      margin: 0;
+      min-width: 0;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+    .md-head-name small {
+      display: block;
+      margin-top: 1px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: 0;
+    }
+    .md-head-tel {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .md-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 14px 6px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      font-family: inherit;
+      text-align: left;
+      background: none;
+      border: 0;
+      border-bottom: 1px solid #eef2f7;
+      cursor: pointer;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+    .md-link:active { background: #f8fafc; }
+    .md-link .md-arrow { color: #9ca3af; font-size: 17px; line-height: 1; flex-shrink: 0; }
+    .md-link .md-badge {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #fff0f7;
+      border: 1px solid #fbcfe8;
+      color: #be185d;
+      font-size: 11px;
+      font-weight: 800;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .md-acc-toggle .md-chev {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: #6b7280;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+    .md-acc-toggle[aria-expanded="true"] .md-chev { transform: rotate(180deg); color: #1d4ed8; }
+
+    .md-sub {
+      display: none;
+      margin: 0 0 8px;
+      padding: 6px;
+      border-radius: 14px;
+      background: #f5f8ff;
+      border: 1px solid #e1e8ff;
+    }
+    .md-sub.open { display: block; }
+    .md-sub a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 3px 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid #e6ecfc;
+      text-decoration: none;
+    }
+    .md-sub a .md-sub-txt { flex: 1 1 auto; min-width: 0; }
+    .md-sub a strong { display: block; font-size: 14px; font-weight: 800; color: #102080; letter-spacing: -0.01em; }
+    .md-sub a small { display: block; margin-top: 1px; font-size: 11.5px; font-weight: 600; color: var(--ink-muted); }
+    .md-sub a .md-go { flex-shrink: 0; color: #9aa6c8; font-size: 15px; font-weight: 800; }
+
+    .md-cta {
+      display: block;
+      margin-top: 14px;
+      padding: 15px 14px;
+      border-radius: 14px;
+      text-align: center;
+      color: #ffffff !important;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      background: linear-gradient(135deg, #102080 0%, #602080 52%, #f03090 100%);
+      box-shadow: 0 10px 24px rgba(96, 32, 128, 0.28);
+    }
+    .md-cta-note {
+      margin: 8px 2px 0;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .machine-card { scroll-margin-top: 86px; }
 
     /* Hero */
     .hero {
@@ -1626,13 +1757,30 @@
     </div>
   </header>
 
-  <div class="mobile-drawer" id="mobile-drawer">
-    <a href="#about" onclick="closeDrawer()">회사 소개</a>
-    <a href="#machines" onclick="closeDrawer()">고성능 노터치 세차기</a>
-    <a href="#systems" onclick="closeDrawer()">무인 운영 시스템</a>
-    <a href="#cases" onclick="closeDrawer()">실제 지점 · 시연 영상</a>
-    <a href="#partnership" onclick="closeDrawer()">주유소 · 부지매칭</a>
-    <a href="#contact" onclick="closeDrawer()">본사 전시장 · 상담 신청</a>
+  <div class="mobile-drawer" id="mobile-drawer" role="dialog" aria-label="모바일 메뉴">
+    <div class="md-head">
+      <p class="md-head-name">서정일 본부장 · 올댓워시<small>노터치 자동세차 창업 직통 안내</small></p>
+      <a class="md-head-tel" href="tel:010-7931-5785">010-7931-5785</a>
+    </div>
+    <nav class="md-nav" aria-label="모바일 메뉴">
+      <a class="md-link" href="#about" onclick="closeDrawer()"><span>회사 소개</span><span class="md-arrow" aria-hidden="true">›</span></a>
+      <button type="button" class="md-link md-acc-toggle" id="md-machines-toggle" aria-expanded="false" aria-controls="md-machines-panel">
+        <span>세차기 라인업 <span class="md-badge">4종</span></span>
+        <svg class="md-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="md-sub" id="md-machines-panel">
+        <a href="#m-at9000-plus" onclick="closeDrawer()"><span class="md-sub-txt"><strong>AT-9000 PLUS</strong><small>4.5세대 · 엘다 플러스</small></span><span class="md-go" aria-hidden="true">›</span></a>
+        <a href="#m-at9000-double" onclick="closeDrawer()"><span class="md-sub-txt"><strong>AT-9000 DOUBLE</strong><small>4.5세대 · 마스터 엘다 더블</small></span><span class="md-go" aria-hidden="true">›</span></a>
+        <a href="#m-at8000-plus" onclick="closeDrawer()"><span class="md-sub-txt"><strong>AT-8000 PLUS</strong><small>5세대 · 펠로키 370˚</small></span><span class="md-go" aria-hidden="true">›</span></a>
+        <a href="#m-at7000-plus" onclick="closeDrawer()"><span class="md-sub-txt"><strong>AT-7000 PLUS</strong><small>2.5세대 · 리아 360˚</small></span><span class="md-go" aria-hidden="true">›</span></a>
+      </div>
+      <a class="md-link" href="#systems" onclick="closeDrawer()"><span>운영 · 무인 솔루션</span><span class="md-arrow" aria-hidden="true">›</span></a>
+      <a class="md-link" href="#cases" onclick="closeDrawer()"><span>실제 시연 영상</span><span class="md-arrow" aria-hidden="true">›</span></a>
+      <a class="md-link" href="#partnership" onclick="closeDrawer()"><span>부지 매칭 · 주유소</span><span class="md-arrow" aria-hidden="true">›</span></a>
+      <a class="md-link" href="#coming-soon" onclick="closeDrawer()"><span>오픈 예정 지점 <span class="md-badge">7곳</span></span><span class="md-arrow" aria-hidden="true">›</span></a>
+    </nav>
+    <a class="md-cta" href="#contact" onclick="closeDrawer()">아산 전시장 · 직통 상담</a>
+    <p class="md-cta-note">서정일 본부장 직통 010-7931-5785 · 전시장 평일 07:00~22:00(주말 예약제)</p>
   </div>
 
   <!-- Hero Section -->
@@ -1753,7 +1901,7 @@
       </div>
 
       <div class="lineup-grid">
-        <article class="machine-card">
+        <article class="machine-card" id="m-at9000-plus">
           <img class="machine-photo" src="images/at9000-plus.jpg" alt="AT-9000 PLUS(엘다 플러스) 노터치 자동세차기" width="1000" height="750" loading="lazy" decoding="async">
           <div class="machine-body">
             <span class="machine-gen">4.5세대</span>
@@ -1768,10 +1916,10 @@
           </div>
         </article>
 
-        <article class="machine-card">
+        <article class="machine-card" id="m-at9000-double">
           <img class="machine-photo" src="images/at9000-double.jpg" alt="AT-9000 DOUBLE(엘다 더블) 노터치 자동세차기" width="1000" height="750" loading="lazy" decoding="async">
           <div class="machine-body">
-            <span class="machine-gen">4세대</span>
+            <span class="machine-gen">4.5세대</span>
             <p class="machine-sub">ELDA DOUBLE</p>
             <h3 class="machine-name">AT-9000 DOUBLE</h3>
             <p class="machine-desc">대형 부지와 높은 회전율을 요구하는 메인 매장을 위한 프리미엄 하이엔드 더블 모델입니다.</p>
@@ -1783,7 +1931,7 @@
           </div>
         </article>
 
-        <article class="machine-card">
+        <article class="machine-card" id="m-at8000-plus">
           <img class="machine-photo" src="images/at8000-plus.jpg" alt="AT-8000 PLUS(펠로키 370도) 노터치 자동세차기" width="1000" height="750" loading="lazy" decoding="async">
           <div class="machine-body">
             <span class="machine-gen">5세대 최신</span>
@@ -1798,7 +1946,7 @@
           </div>
         </article>
 
-        <article class="machine-card">
+        <article class="machine-card" id="m-at7000-plus">
           <img class="machine-photo" src="images/at7000-plus.jpg" alt="AT-7000 PLUS(리아 360도) 노터치 자동세차기" width="1000" height="750" loading="lazy" decoding="async">
           <div class="machine-body">
             <span class="machine-gen">스마트 360˚</span>
@@ -2211,8 +2359,23 @@
   <script>
     const toggle = document.getElementById("menu-toggle");
     const drawer = document.getElementById("mobile-drawer");
-    toggle.addEventListener("click", () => drawer.classList.toggle("open"));
-    function closeDrawer() { drawer.classList.remove("open"); }
+    function setDrawer(open) {
+      drawer.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+    }
+    toggle.addEventListener("click", () => setDrawer(!drawer.classList.contains("open")));
+    function closeDrawer() { setDrawer(false); }
+
+    const mdAccBtn = document.getElementById("md-machines-toggle");
+    const mdAccPanel = document.getElementById("md-machines-panel");
+    if (mdAccBtn && mdAccPanel) {
+      mdAccBtn.addEventListener("click", () => {
+        const open = mdAccBtn.getAttribute("aria-expanded") === "true";
+        mdAccBtn.setAttribute("aria-expanded", open ? "false" : "true");
+        mdAccPanel.classList.toggle("open", !open);
+      });
+    }
 
     const fabBtn = document.getElementById("fab-btn");
     const fabMenu = document.getElementById("fab-menu");
